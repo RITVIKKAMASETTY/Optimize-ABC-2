@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zirconia O₂ · Compare A, B</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.etbl input{width:100%;min-width:90px;background:transparent;border:0;outline:0;color:var(--text);font:13px var(--mono);text-align:right;padding:2px 0}
+.etbl td{padding:6px 10px}.etbl td:first-child input{text-align:left;font-family:var(--sans)}
+.etbl input:focus{background:#161616;border-radius:4px}
+.etbl th .del,.etbl td .del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}
+.etbl th .del:hover,.etbl td .del:hover{color:var(--bad)}
+.ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr 1fr}}
+textarea{width:100%;min-height:110px;background:#000;border:1px solid var(--line-2);border-radius:8px;color:var(--text);font:12.5px var(--mono);padding:10px}
+.imp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+@media (max-width:860px){.imp{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">O₂</span>Zirconia <span class="sub">· compare A, B across files</span></div>
+  <nav class="tabs"><a href="#data">1 · Values</a><a href="#plots">2 · Plots</a><a href="#table">3 · Comparison</a><a href="#effects">4 · Effect of each column</a></nav>
+  <a class="btn" href="/">← Fit page</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Compare A and B between files and sensors</h1>
+    <p>Each fitted Excel file gives one A and one B. Collect them here, one row per file (sensor, O₂ %, A, B, and anything else you
+      know about that file, such as pressure or altitude), then plot how A and B change and compare the sensors.</p>
+  </div>
+
+  <section class="panel" id="data">
+    <div class="panel-h"><span class="num">1</span><div><h2>A and B values</h2><p>One row = one fitted file. Type, paste from Excel, or import a workbook. Saved in this browser.</p></div>
+      <div class="act"><button class="btn" id="ex" type="button">Load PST-18 / PST-20 example</button><button class="btn" id="clr" type="button">Clear</button></div></div>
+    <div class="panel-b">
+      <div class="tbl"><table class="etbl" id="etbl"></table></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="addRow" type="button">+ Add row</button>
+        <div class="inp" style="width:230px"><input id="newCol" placeholder="New column, e.g. Pressure (kPa)"></div>
+        <button class="btn" id="addCol" type="button">+ Add column</button>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="note">Quick add:</span>
+        <button class="btn chip qcol" type="button">Altitude (m)</button><button class="btn chip qcol" type="button">Pressure (kPa)</button>
+        <button class="btn chip qcol" type="button">Temperature (°C)</button><button class="btn chip qcol" type="button">Humidity (%)</button>
+        <button class="btn chip qcol" type="button">Date</button></div>
+      <p class="hint" style="margin-top:8px">Type the value for each row (each fitted file) in the new column. Then see section 4 for how A and B change with it.</p>
+
+      <p class="sub-h" style="margin-top:26px">Paste from Excel</p>
+      <p class="hint">Copy cells in Excel (first row = column names) and paste here. Columns are matched by name; new names become new columns. Add a "Sensor" column, or type the sensor name in the box.</p>
+      <textarea id="paste" placeholder="O₂ (%)&#9;A Value&#9;B Value&#10;20&#9;6.7953e-05&#9;0.000239925"></textarea>
+      <div class="row" style="margin-top:8px"><div class="inp" style="width:220px"><input id="pasteSensor" placeholder="Sensor name, e.g. PST-20"></div><button class="btn" id="doPaste" type="button">Add pasted rows</button><span class="note" id="pasteMsg"></span></div>
+
+      <p class="sub-h" style="margin-top:26px">Import a workbook (.xlsx or .csv)</p>
+      <p class="hint">Each sheet becomes one sensor (sheet name = sensor). Choose the header row and which columns hold O₂ %, A and B; other numeric columns are kept as extra columns.</p>
+      <div class="row"><label class="btn" for="xfile">Choose file</label><input id="xfile" type="file" accept=".xlsx,.csv" hidden><span class="note" id="xinfo"></span></div>
+      <div id="impBox" class="hidden" style="margin-top:12px">
+        <div class="imp">
+          <div class="field"><label class="f">Header row</label><div class="inp"><input id="ihdr" type="number" min="1" value="1"></div></div>
+          <div class="field"><label class="f">O₂ % column</label><div class="inp"><select id="iC"></select></div></div>
+          <div class="field"><label class="f">A column</label><div class="inp"><select id="iA"></select></div></div>
+          <div class="field"><label class="f">B column</label><div class="inp"><select id="iB"></select></div></div>
+          <div class="field"><button class="btn primary" id="doImp" type="button" style="width:100%;height:38px">Import</button></div>
+        </div>
+        <div id="isheets" class="row"></div>
+        <p class="note" id="imsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="plots">
+    <div class="panel-h"><span class="num">2</span><div><h2>Plots</h2><p>Pick what goes on the x-axis (any number column). One line per sensor.</p></div></div>
+    <div class="panel-b">
+      <div class="ctrl">
+        <div class="field"><label class="f">x-axis</label><div class="inp"><select id="px"></select></div></div>
+        <div class="field"><label class="f">Group lines by</label><div class="inp"><select id="pg"></select></div></div>
+        <div class="field"><label class="f">y-scale</label><div class="inp"><select id="plog"><option value="0">Linear</option><option value="1">Log</option></select></div></div>
+        <div class="field"><label class="f">Show</label><div class="inp"><select id="pnorm"><option value="raw">Values</option><option value="first">% change from first x</option></select></div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card"><div class="card-h"><h3>A</h3></div><p class="desc">Knudsen factor</p><div id="chA" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>B</h3></div><p class="desc">Bulk factor</p><div id="chB" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>A / B</h3></div><p class="desc">Balance between Knudsen and bulk terms</p><div id="chR" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>Difference between groups</h3></div><p class="desc" id="dDesc"></p><div id="chD" style="min-height:280px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="table">
+    <div class="panel-h"><span class="num">3</span><div><h2>Side-by-side comparison</h2><p>Matched by the x-axis value. Spread = (max − min) / mean of the groups at that x.</p></div>
+      <div class="act"><button class="btn" id="dl" type="button">Download CSV</button></div></div>
+    <div class="panel-b"><div class="tbl"><table id="ctbl"></table></div><p class="hint" style="margin-top:10px" id="cnote"></p></div>
+  </section>
+  <section class="panel" id="effects">
+    <div class="panel-h"><span class="num">4</span><div><h2>How each column affects A and B</h2>
+      <p>A and B change a lot with O₂ %, so each row is compared with the other rows at the same O₂ % (its deviation from that level's mean). That isolates the effect of altitude, pressure, …</p></div></div>
+    <div class="panel-b">
+      <div class="tbl"><table id="etab"></table></div>
+      <p class="hint" style="margin-top:10px" id="enote"></p>
+      <div class="ctrl" style="margin-top:16px"><div class="field"><label class="f">Column to look at</label><div class="inp"><select id="ecol"></select></div></div></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-h"><h3>A vs <span class="ecn"></span></h3></div><p class="desc">Deviation of A from the mean of its O₂ level. Colour = O₂ %. Line = fitted slope.</p><div id="chEA" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>B vs <span class="ecn"></span></h3></div><p class="desc">Deviation of B from the mean of its O₂ level. Colour = O₂ %. Line = fitted slope.</p><div id="chEB" style="min-height:280px"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>A separate page: it does not change the fit page. Values stay in this browser (localStorage). No CDN, works offline.</footer>
+<div class="toast" id="toast"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/compare.js"></script>
+</body>
+</html>
