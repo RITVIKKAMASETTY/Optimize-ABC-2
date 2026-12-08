@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zirconia O₂ · Why A and B change with O₂ %</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.etbl input{width:100%;min-width:80px;background:transparent;border:0;outline:0;color:var(--text);font:13px var(--mono);text-align:right;padding:2px 0}
+.etbl td{padding:6px 10px}.etbl td.l input{text-align:left;font-family:var(--sans)}
+.etbl input:focus{background:#161616;border-radius:4px}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px}.del:hover{color:var(--bad)}
+textarea{width:100%;min-height:120px;background:#000;border:1px solid var(--line-2);border-radius:8px;color:var(--text);font:12.5px var(--mono);padding:10px}
+.ctrl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.why{border:1px solid var(--line);border-radius:12px;background:#000;padding:16px 18px;margin-top:14px}
+.why h3{margin:0 0 8px;font-size:14px}.why p,.why li{color:var(--text-2);font-size:13.5px;line-height:1.65}.why b{color:var(--text)}
+.why ol,.why ul{margin:6px 0 6px 18px;padding:0}
+.cols{display:flex;flex-wrap:wrap;gap:6px}
+.flist td input{width:90px}
+@media (max-width:860px){.ctrl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">O₂</span>Zirconia <span class="sub">· why A, B change with O₂ %</span></div>
+  <nav class="tabs"><a href="#values">1 · A, B per O₂ %</a><a href="#plots">2 · Plots</a><a href="#why">3 · Why</a><a href="#datasets">4 · Datasets</a></nav>
+  <a class="btn" href="/static/compare.html">⇄ Compare</a><a class="btn" href="/" style="margin-left:8px">← Fit page</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Why do A and B change with O₂ %?</h1>
+    <p>Each O₂ % is its own dataset (its own file, with its own altitudes, pressures, …), fitted separately to get one A and one B.
+      Enter those A and B values here. The page plots them against O₂ %, tests which explanation fits the shape, and — if you attach the
+      datasets — shows whether the datasets themselves differ.</p>
+  </div>
+
+  <!-- 1 · values -->
+  <section class="panel" id="values">
+    <div class="panel-h"><span class="num">1</span><div><h2>A and B for each O₂ %</h2><p>One row per dataset. Use “Set” to keep several sensors apart (e.g. PST-18, PST-20). Saved in this browser.</p></div>
+      <div class="act"><button class="btn" id="ex" type="button">Load your example</button><button class="btn" id="clr" type="button">Clear</button></div></div>
+    <div class="panel-b">
+      <div class="tbl"><table class="etbl" id="vt"></table></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="addRow" type="button">+ Add row</button></div>
+      <p class="sub-h" style="margin-top:22px">Paste from Excel</p>
+      <p class="hint">Three columns in this order: O₂ %, A, B (a header line is skipped automatically). They are added to the set named below.</p>
+      <textarea id="paste" placeholder="20&#9;6.875560E-05&#9;2.400100E-04&#10;40&#9;3.945900E-05&#9;2.094300E-04"></textarea>
+      <div class="row" style="margin-top:8px"><div class="inp" style="width:220px"><input id="pasteSet" placeholder="Set name, e.g. PST-20" value="Set 1"></div>
+        <button class="btn" id="doPaste" type="button">Add pasted rows</button><span class="note" id="pasteMsg"></span></div>
+    </div>
+  </section>
+
+  <!-- 2 · plots -->
+  <section class="panel" id="plots">
+    <div class="panel-h"><span class="num">2</span><div><h2>A and B against O₂ %</h2><p>Points = your values. Dashed line = the offset model from section 3 (the best physical explanation).</p></div></div>
+    <div class="panel-b">
+      <div class="ctrl"><div class="field"><label class="f">x-axis</label><div class="inp"><select id="xax"><option value="C">O₂ concentration (%)</option><option value="X">X = −ln(1 − C/100) (the driving force)</option></select></div></div></div>
+      <div class="grid g2">
+        <div class="card"><div class="card-h"><h3>A (Knudsen factor)</h3></div><p class="desc">Fitted A of each dataset.</p><div id="chA" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>B (bulk factor)</h3></div><p class="desc">Fitted B of each dataset.</p><div id="chB" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>A and B relative to their plateau</h3></div><p class="desc">Value ÷ high-O₂ plateau (A∞, B∞ of the offset model). 1 = no excess.</p><div id="chN" style="min-height:280px"></div></div>
+        <div class="card"><div class="card-h"><h3>A / B</h3></div><p class="desc">Balance between the Knudsen and bulk terms.</p><div id="chR" style="min-height:280px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · why -->
+  <section class="panel" id="why">
+    <div class="panel-h"><span class="num">3</span><div><h2>Which explanation fits the shape?</h2><p>Four candidate shapes are fitted to A(O₂ %) and B(O₂ %). Lower error = better. Fewer numbers needed = simpler.</p></div></div>
+    <div class="panel-b">
+      <div class="tbl"><table id="mt"></table></div>
+      <div id="story"></div>
+    </div>
+  </section>
+
+  <!-- 4 · datasets -->
+  <section class="panel" id="datasets">
+    <div class="panel-h"><span class="num">4</span><div><h2>Did the datasets themselves differ? <span class="tag" style="margin-left:6px">optional</span></h2>
+      <p>Attach the dataset file for each O₂ % (e.g. 20 % with 300 altitudes, 40 % with 500). The page summarises the columns you pick, so you can see whether, for example, the 20 % file covered different altitudes or pressures.</p></div></div>
+    <div class="panel-b">
+      <div class="row"><label class="btn" for="dfiles">Choose dataset files</label><input id="dfiles" type="file" accept=".xlsx,.csv" multiple hidden><span class="note" id="dinfo">.xlsx or .csv · several at once · first sheet is used · stays on this computer</span></div>
+      <div id="dbox" class="hidden" style="margin-top:14px">
+        <div class="ctrl">
+          <div class="field"><label class="f">Header row</label><div class="inp"><input id="dhdr" type="number" min="1" value="1"></div></div>
+          <div class="field"><label class="f">O₂ % column (or type O₂ per file below)</label><div class="inp"><select id="dO2"></select></div></div>
+          <div class="field"><label class="f">Attach to set</label><div class="inp"><input id="dset" value="Set 1"></div></div>
+        </div>
+        <p class="sub-h">Keep only rows where (same filter as when A, B were fitted)</p>
+        <div class="row"><div class="inp" style="width:260px"><select id="fcol"></select></div><div class="inp" style="width:80px"><select id="fop"><option>&gt;</option><option>&gt;=</option><option>&lt;</option><option>&lt;=</option><option>=</option></select></div>
+          <div class="inp" style="width:140px"><input id="fval" type="number" step="any" value="495"></div></div>
+        <p class="sub-h">Columns to summarise (altitude, pressure, temperature, …)</p>
+        <div class="cols" id="dcols"></div>
+        <p class="sub-h">Files</p>
+        <div class="tbl flist"><table id="dlist"></table></div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="dgo" type="button">Summarise and attach</button><span class="note" id="dmsg"></span></div>
+      </div>
+      <div id="dout" style="margin-top:18px"></div>
+    </div>
+  </section>
+</main>
+<footer>Separate page · nothing here changes the fit page · values stay in this browser · no CDN, works offline</footer>
+<div class="toast" id="toast"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/xlsx.js"></script>
+<script src="/static/trend.js"></script>
+</body>
+</html>

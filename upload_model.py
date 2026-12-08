@@ -404,3 +404,99 @@ def evaluate(result, A, B):
     return {"key": "custom", "label": f"Custom (A = {A:g}, B = {B:g})", "A": A, "B": B,
             "iterations": 0, "history": [], "pred": pred.tolist(),
             "metrics": metrics(pred, C), "per_level": per_level(pred, C)}
+
+
+# ---------------------------------------------------------------- one A, B per row (from the global A, B)
+def row_ab(d, c, A, B, method="minchange"):
+    """One row = one equation (its predicted C must equal its known C) but two unknowns, so the global A, B
+    supply the missing rule. Both methods make every row reproduce its known C exactly.
+
+    minchange: smallest relative change from the global values. With a = A_row/A, b = B_row/B,
+               w1 = A·p, w2 = B·q, X = −ln(1 − C/100):  minimise (a−1)² + (b−1)²  subject to  a·w1 + b·w2 = X
+               →  a = 1 + w1·r/(w1² + w2²),  b = 1 + w2·r/(w1² + w2²),  r = X − (w1 + w2).
+               Rows dominated by Knudsen diffusion (low P) mostly change A; bulk-dominated rows mostly change B.
+    scale:     keep A/B as global, one factor per row: k = X / (w1 + w2), A_row = k·A, B_row = k·B.
+    A row where minchange would give a value ≤ 0 falls back to scale (counted in 'fallback')."""
+    p, q = basis(d["I"], d["P"], d["T"], c)
+    X = -np.log(1.0 - d["C"] / 100.0)
+    w1, w2 = A * p, B * q
+    k = X / (w1 + w2)
+    a_s, b_s = k, k
+    if method == "scale":
+        a, b, fb = a_s, b_s, np.zeros(len(X), bool)
+    else:
+        s = (X - (w1 + w2)) / (w1 ** 2 + w2 ** 2)
+        a, b = 1 + s * w1, 1 + s * w2
+        fb = (a <= 0) | (b <= 0)
+        a, b = np.where(fb, a_s, a), np.where(fb, b_s, b)
+    Ar, Br = a * A, b * B
+    check = conc(d["I"], d["P"], d["T"], Ar, Br, c) - d["C"]
+    return {"A_row": Ar, "B_row": Br, "knudsen_share": w1 / (w1 + w2), "fallback": fb, "max_check_error": float(np.max(np.abs(check)))}
+
+
+def _xml(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _col_letter(i):
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def write_xlsx(rows, sheet_name="Sheet1"):
+    """Minimal .xlsx (one sheet) written with the standard library. Numbers stay numbers, text stays text."""
+    out = []
+    for ri, row in enumerate(rows, start=1):
+        cells = []
+        for ci, v in enumerate(row):
+            if v is None or v == "":
+                continue
+            ref = f"{_col_letter(ci)}{ri}"
+            if isinstance(v, (int, float, np.floating, np.integer)) and np.isfinite(v):
+                cells.append(f'<c r="{ref}"><v>{repr(float(v))}</v></c>')
+            else:
+                cells.append(f'<c r="{ref}" t="inlineStr"><is><t xml:space="preserve">{_xml(v)}</t></is></c>')
+        out.append(f'<row r="{ri}">{"".join(cells)}</row>')
+    sheet = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+             f'<sheetData>{"".join(out)}</sheetData></worksheet>')
+    name = _xml(re.sub(r"[\[\]:*?/\\]", "_", sheet_name)[:31] or "Sheet1")
+    files = {
+        "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+            '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+            '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+        "_rels/.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+            f'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="{name}" sheetId="1" r:id="rId1"/></sheets></workbook>',
+        "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+        "xl/worksheets/sheet1.xml": sheet,
+    }
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, s in files.items():
+            z.writestr(n, s)
+    return buf.getvalue()
+
+
+def file_with_row_ab(raw_rows, header_row, d_rows, A_row, B_row):
+    """Every row and column of the uploaded sheet, plus A_row and B_row. d_rows are indices into the data body
+    (rows below the header that are not empty), as used by table()/prepare(). Rows not used in the fit stay blank."""
+    h = max(1, int(header_row))
+    width = max([len(r) for r in raw_rows] + [0])
+    body_to_raw = [i for i in range(h, len(raw_rows)) if any(x not in (None, "") for x in raw_rows[i])]
+    def cell(v):            # CSV values arrive as text; keep numbers as numbers in the Excel copy
+        if isinstance(v, str) and v.strip() and np.isfinite(to_float(v)) and not re.match(r"^0\d", v.strip()):
+            return to_float(v)
+        return v
+    out = [[cell(v) for v in r] + [None] * (width - len(r)) + [None, None] for r in raw_rows]
+    out[h - 1][width], out[h - 1][width + 1] = "A_row", "B_row"
+    for bi, a, b in zip(d_rows, A_row, B_row):
+        ri = body_to_raw[bi]
+        out[ri][width], out[ri][width + 1] = float(a), float(b)
+    return out

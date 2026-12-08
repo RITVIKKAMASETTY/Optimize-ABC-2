@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 import numpy as np
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request
 
 import upload_model as um
 
@@ -97,6 +97,69 @@ def api_evaluate():
     except (KeyError, ValueError, TypeError):
         return jsonify({"error": "Enter A and B as numbers ≥ 0 (not both 0)."}), 400
     return jsonify(um.evaluate(res, A, B))
+
+
+def _row_ab(body):
+    """Per-row A, B from a chosen global model. Uses the same columns, units, filter and constants as the fit."""
+    res = UPLOAD.get("result")
+    if not res:
+        raise ValueError("Run the optimization first.")
+    model = next((m for m in res["models"] if m["key"] == body.get("model", "AB")), None)
+    if model is None:
+        raise ValueError("Unknown model.")
+    method = "scale" if body.get("method") == "scale" else "minchange"
+    d = um.prepare(UPLOAD["names"], UPLOAD["body"], res["mapping"], res["filters"], res["units"], res["constants"])
+    return res, model, method, d, um.row_ab(d, res["constants"], model["A"], model["B"], method)
+
+
+@app.post("/api/rowab")
+def api_rowab():
+    body = request.get_json(silent=True) or {}
+    try:
+        res, model, method, d, o = _row_ab(body)
+    except (ValueError, KeyError) as exc:
+        return jsonify({"error": str(exc)}), 400
+    st = lambda v: {"mean": float(np.mean(v)), "min": float(np.min(v)), "max": float(np.max(v)), "std": float(np.std(v))}
+    return jsonify({"model": model["label"], "A": model["A"], "B": model["B"], "method": method,
+                    "n": int(len(o["A_row"])), "n_total": len(UPLOAD["body"]), "fallback": int(o["fallback"].sum()),
+                    "max_check_error": o["max_check_error"], "A_stats": st(o["A_row"]), "B_stats": st(o["B_row"]),
+                    "row": (d["row"] + 1).tolist(), "P_kPa": (d["P"] / 1e3).tolist(), "C": d["C"].tolist(),
+                    "A_row": o["A_row"].tolist(), "B_row": o["B_row"].tolist(), "knudsen_share": o["knudsen_share"].tolist()})
+
+
+@app.post("/api/rowab/table")
+def api_rowab_table():
+    """The same table as the Excel download (all columns + A_row, B_row), for viewing in the page."""
+    body = request.get_json(silent=True) or {}
+    try:
+        res, model, method, d, o = _row_ab(body)
+    except (ValueError, KeyError) as exc:
+        return jsonify({"error": str(exc)}), 400
+    rows = um.file_with_row_ab(UPLOAD["rows"], UPLOAD["header_row"], d["row"], o["A_row"], o["B_row"])
+    h = max(1, int(UPLOAD["header_row"]))
+    clean = lambda v: None if v is None or v == "" else (float(v) if isinstance(v, (int, float, np.floating, np.integer)) else str(v))
+    header = [("" if v is None else str(v)) or f"Column {i + 1}" for i, v in enumerate(rows[h - 1])]
+    data = [[i + 1] + [clean(v) for v in r] for i, r in enumerate(rows) if i >= h and any(x not in (None, "") for x in r)]
+    return jsonify({"columns": ["Excel row"] + header, "rows": data, "model": model["label"], "method": method})
+
+
+@app.get("/api/rowab/download")
+def api_rowab_download():
+    try:
+        res, model, method, d, o = _row_ab(request.args)
+    except (ValueError, KeyError) as exc:
+        return jsonify({"error": str(exc)}), 400
+    rows = um.file_with_row_ab(UPLOAD["rows"], UPLOAD["header_row"], d["row"], o["A_row"], o["B_row"])
+    base = os.path.splitext(UPLOAD["filename"])[0] + "_row_AB"
+    if request.args.get("fmt") == "csv":
+        import csv, io
+        buf = io.StringIO()
+        csv.writer(buf).writerows([["" if v is None else v for v in r] for r in rows])
+        return Response(buf.getvalue(), mimetype="text/csv",
+                        headers={"Content-Disposition": f'attachment; filename="{base}.csv"'})
+    data = um.write_xlsx(rows, UPLOAD.get("sheet") or "Data")
+    return Response(data, mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{base}.xlsx"'})
 
 
 @app.post("/api/predict")

@@ -16,6 +16,7 @@
     <li class="locked"><a href="#predict"><b>4</b><span>Predict</span></a></li>
     <li class="locked extra" id="navCustom"><a href="/condition/custom" title="Enter your own A and B"><b>✎</b><span>Custom A, B</span></a></li>
     <li class="extra cmp"><a href="/static/compare.html" title="Compare A and B across files, sensors, altitude…"><b>⇄</b><span>Compare A, B</span></a></li>
+    <li class="extra cmp"><a href="/static/trend.html" title="Why A and B change with O₂ %"><b>↘</b><span>A, B vs O₂ %</span></a></li>
   </ol>
   <span class="status" id="status"><i></i>No file loaded</span>
 </header>
@@ -91,10 +92,28 @@
       </div>
     </div>
   </section>
+
+  <!-- 5 · per-row A, B -->
+  <section class="panel hidden" id="rowab">
+    <div class="panel-h"><span class="num">5</span><div><h2>One A, B for every row</h2>
+      <p>Starts from a global A, B (fitted on the whole dataset) and gives each row its own A and B, so that row's predicted O₂ equals its known O₂ exactly.
+        Then download your file with all its columns plus <b>A_row</b> and <b>B_row</b>.</p></div></div>
+    <div class="panel-b">
+      <div class="inline" style="margin-top:0">
+        <div class="field"><label class="f" for="raModel">Global A, B to start from</label><div class="inp"><select id="raModel"></select></div></div>
+        <div class="field"><label class="f" for="raMethod">How each row's A, B is found</label><div class="inp"><select id="raMethod">
+          <option value="minchange">Smallest change from global (recommended)</option><option value="scale">Scale both (keep A/B as global)</option></select></div></div>
+        <div class="field"><label class="f">&nbsp;</label><button class="btn primary" id="raGo" type="button" style="width:100%;height:38px">Calculate per-row A, B</button></div>
+      </div>
+      <p class="hint" id="raHow"></p>
+      <div id="raOut"></div>
+    </div>
+  </section>
 </main>
 <footer>C = 100·[1 − exp(−(I·R·T·L / 4·F·S·P)·(A/Dk + B/Db))] · I = V / R · Flask + numpy · works offline, no CDN</footer>
 <div class="toast" id="toast"></div>
 <script src="/static/charts.js"></script>
 <script src="/static/fit.js"></script>
+<script src="/static/rowab.js"></script>
 </body>
 </html>
