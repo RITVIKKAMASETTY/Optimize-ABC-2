@@ -484,6 +484,69 @@ def write_xlsx(rows, sheet_name="Sheet1"):
     return buf.getvalue()
 
 
+def row_fixed(d, c, key):
+    """Per-row values for a condition that fixes one factor, keeping that rule row by row (one unknown → exact):
+       A_only (B = 1): A_row = (X − q)/p     B_only (A = 1): B_row = (X − p)/q     K (A = B): K_row = X/(p + q)"""
+    p, q = basis(d["I"], d["P"], d["T"], c)
+    X = -np.log(1.0 - d["C"] / 100.0)
+    one = np.ones_like(X)
+    if key == "A_only":
+        Ar, Br = (X - q) / p, one
+    elif key == "B_only":
+        Ar, Br = one, (X - p) / q
+    else:
+        Ar = Br = X / (p + q)
+    check = conc(d["I"], d["P"], d["T"], Ar, Br, c) - d["C"]
+    return {"A_row": Ar, "B_row": Br, "knudsen_share": (Ar * p) / (Ar * p + Br * q), "fallback": np.zeros(len(X), bool),
+            "max_check_error": float(np.max(np.abs(check))), "nonpos": int(np.sum((Ar <= 0) | (Br <= 0)))}
+
+
+def row_all(d, c, models):
+    """Per-row values for every condition at once. Conditions 1, 2 and 4 have one unknown, so one row fixes it exactly;
+    condition 3 and the average have two unknowns and use the smallest change from their global A, B (see row_ab).
+       1 · B = 1:      A_row = (X − q) / p          2 · A = 1:  B_row = (X − p) / q
+       4 · A = B = K:  K_row = X / (p + q)          X = −ln(1 − C/100), p = K/Dk, q = K/Db of that row"""
+    p, q = basis(d["I"], d["P"], d["T"], c)
+    X = -np.log(1.0 - d["C"] / 100.0)
+    M = {m["key"]: m for m in models}
+    cols = [
+        {"name": "A_row (1: B=1)", "cond": "A_only", "values": (X - q) / p, "global": M["A_only"]["A"], "A": (X - q) / p, "B": np.ones_like(X)},
+        {"name": "B_row (2: A=1)", "cond": "B_only", "values": (X - p) / q, "global": M["B_only"]["B"], "A": np.ones_like(X), "B": (X - p) / q},
+    ]
+    o = row_ab(d, c, M["AB"]["A"], M["AB"]["B"], "minchange")
+    cols += [{"name": "A_row (3: A,B)", "cond": "AB", "values": o["A_row"], "global": M["AB"]["A"], "A": o["A_row"], "B": o["B_row"]},
+             {"name": "B_row (3: A,B)", "cond": "AB", "values": o["B_row"], "global": M["AB"]["B"], "A": o["A_row"], "B": o["B_row"]}]
+    k = X / (p + q)
+    cols.append({"name": "K_row (4: A=B=K)", "cond": "K", "values": k, "global": M["K"]["A"], "A": k, "B": k})
+    o = row_ab(d, c, M["avg"]["A"], M["avg"]["B"], "minchange")
+    cols += [{"name": "A_row (avg)", "cond": "avg", "values": o["A_row"], "global": M["avg"]["A"], "A": o["A_row"], "B": o["B_row"]},
+             {"name": "B_row (avg)", "cond": "avg", "values": o["B_row"], "global": M["avg"]["B"], "A": o["A_row"], "B": o["B_row"]}]
+    for col in cols:      # every column must reproduce each row's known O2
+        col["check"] = float(np.max(np.abs(conc(d["I"], d["P"], d["T"], col["A"], col["B"], c) - d["C"])))
+        col["nonpos"] = int(np.sum(col["values"] <= 0))
+    return cols
+
+
+def file_with_cols(raw_rows, header_row, d_rows, cols):
+    """Every row and column of the uploaded sheet plus the given columns [(name, values)] at the end.
+    d_rows index the data body (non-empty rows below the header). Rows not used in the fit stay blank."""
+    h = max(1, int(header_row))
+    width = max([len(r) for r in raw_rows] + [0])
+    body_to_raw = [i for i in range(h, len(raw_rows)) if any(x not in (None, "") for x in raw_rows[i])]
+    def cell(v):            # CSV values arrive as text; keep numbers as numbers in the Excel copy
+        if isinstance(v, str) and v.strip() and np.isfinite(to_float(v)) and not re.match(r"^0\d", v.strip()):
+            return to_float(v)
+        return v
+    k = len(cols)
+    out = [[cell(v) for v in r] + [None] * (width - len(r)) + [None] * k for r in raw_rows]
+    for j, (name, _) in enumerate(cols):
+        out[h - 1][width + j] = name
+    for j, (_, vals) in enumerate(cols):
+        for bi, v in zip(d_rows, vals):
+            out[body_to_raw[bi]][width + j] = float(v)
+    return out
+
+
 def file_with_row_ab(raw_rows, header_row, d_rows, A_row, B_row):
     """Every row and column of the uploaded sheet, plus A_row and B_row. d_rows are indices into the data body
     (rows below the header that are not empty), as used by table()/prepare(). Rows not used in the fit stay blank."""

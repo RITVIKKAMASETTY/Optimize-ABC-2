@@ -100,57 +100,80 @@ def api_evaluate():
 
 
 def _row_ab(body):
-    """Per-row A, B from a chosen global model. Uses the same columns, units, filter and constants as the fit."""
+    """Per-row values. method = minchange / scale (from one chosen global A, B) or all (every condition at once).
+    Uses the same columns, units, filter and constants as the fit. Returns the added columns [{name, values, global}]."""
     res = UPLOAD.get("result")
     if not res:
         raise ValueError("Run the optimization first.")
+    method = body.get("method") if body.get("method") in ("scale", "all") else "minchange"
+    d = um.prepare(UPLOAD["names"], UPLOAD["body"], res["mapping"], res["filters"], res["units"], res["constants"])
+    if method == "all":
+        return res, None, method, d, um.row_all(d, res["constants"], res["models"]), None
     model = next((m for m in res["models"] if m["key"] == body.get("model", "AB")), None)
     if model is None:
         raise ValueError("Unknown model.")
-    method = "scale" if body.get("method") == "scale" else "minchange"
-    d = um.prepare(UPLOAD["names"], UPLOAD["body"], res["mapping"], res["filters"], res["units"], res["constants"])
-    return res, model, method, d, um.row_ab(d, res["constants"], model["A"], model["B"], method)
+    if model["key"] in ("A_only", "B_only", "K"):        # keep the condition's own rule: one factor fixed / A = B
+        o = um.row_fixed(d, res["constants"], model["key"])
+        o["fixed"] = {"A_only": "B", "B_only": "A", "K": "AeqB"}[model["key"]]
+    else:
+        o = um.row_ab(d, res["constants"], model["A"], model["B"], method)
+        o["fixed"] = None
+    cols = [{"name": "A_row", "values": o["A_row"], "global": model["A"]}, {"name": "B_row", "values": o["B_row"], "global": model["B"]}]
+    return res, model, method, d, cols, o
+
+
+def _stats(v):
+    return {"mean": float(np.mean(v)), "min": float(np.min(v)), "max": float(np.max(v)), "std": float(np.std(v))}
 
 
 @app.post("/api/rowab")
 def api_rowab():
     body = request.get_json(silent=True) or {}
     try:
-        res, model, method, d, o = _row_ab(body)
+        res, model, method, d, cols, o = _row_ab(body)
     except (ValueError, KeyError) as exc:
         return jsonify({"error": str(exc)}), 400
-    st = lambda v: {"mean": float(np.mean(v)), "min": float(np.min(v)), "max": float(np.max(v)), "std": float(np.std(v))}
-    return jsonify({"model": model["label"], "A": model["A"], "B": model["B"], "method": method,
-                    "n": int(len(o["A_row"])), "n_total": len(UPLOAD["body"]), "fallback": int(o["fallback"].sum()),
-                    "max_check_error": o["max_check_error"], "A_stats": st(o["A_row"]), "B_stats": st(o["B_row"]),
-                    "row": (d["row"] + 1).tolist(), "P_kPa": (d["P"] / 1e3).tolist(), "C": d["C"].tolist(),
+    common = {"method": method, "n": int(len(d["C"])), "n_total": len(UPLOAD["body"]),
+              "row": (d["row"] + 1).tolist(), "P_kPa": (d["P"] / 1e3).tolist(), "C": d["C"].tolist()}
+    if method == "all":
+        return jsonify({**common, "max_check_error": max(c["check"] for c in cols),
+                        "columns": [{"name": c["name"], "cond": c["cond"], "global": c["global"], "stats": _stats(c["values"]),
+                                     "nonpos": c["nonpos"], "check": c["check"], "values": c["values"].tolist()} for c in cols]})
+    return jsonify({**common, "model": model["label"], "model_key": model["key"], "fixed": o["fixed"], "nonpos": o.get("nonpos", 0), "A": model["A"], "B": model["B"],
+                    "fallback": int(o["fallback"].sum()), "max_check_error": o["max_check_error"],
+                    "A_stats": _stats(o["A_row"]), "B_stats": _stats(o["B_row"]),
                     "A_row": o["A_row"].tolist(), "B_row": o["B_row"].tolist(), "knudsen_share": o["knudsen_share"].tolist()})
+
+
+def _file_rows(d, cols):
+    return um.file_with_cols(UPLOAD["rows"], UPLOAD["header_row"], d["row"], [(c["name"], c["values"]) for c in cols])
 
 
 @app.post("/api/rowab/table")
 def api_rowab_table():
-    """The same table as the Excel download (all columns + A_row, B_row), for viewing in the page."""
+    """The same table as the Excel download (all columns + the per-row columns), for viewing in the page."""
     body = request.get_json(silent=True) or {}
     try:
-        res, model, method, d, o = _row_ab(body)
+        res, model, method, d, cols, o = _row_ab(body)
     except (ValueError, KeyError) as exc:
         return jsonify({"error": str(exc)}), 400
-    rows = um.file_with_row_ab(UPLOAD["rows"], UPLOAD["header_row"], d["row"], o["A_row"], o["B_row"])
+    rows = _file_rows(d, cols)
     h = max(1, int(UPLOAD["header_row"]))
     clean = lambda v: None if v is None or v == "" else (float(v) if isinstance(v, (int, float, np.floating, np.integer)) else str(v))
     header = [("" if v is None else str(v)) or f"Column {i + 1}" for i, v in enumerate(rows[h - 1])]
     data = [[i + 1] + [clean(v) for v in r] for i, r in enumerate(rows) if i >= h and any(x not in (None, "") for x in r)]
-    return jsonify({"columns": ["Excel row"] + header, "rows": data, "model": model["label"], "method": method})
+    return jsonify({"columns": ["Excel row"] + header, "rows": data, "method": method,
+                    "added": [{"name": c["name"], "global": c["global"]} for c in cols]})
 
 
 @app.get("/api/rowab/download")
 def api_rowab_download():
     try:
-        res, model, method, d, o = _row_ab(request.args)
+        res, model, method, d, cols, o = _row_ab(request.args)
     except (ValueError, KeyError) as exc:
         return jsonify({"error": str(exc)}), 400
-    rows = um.file_with_row_ab(UPLOAD["rows"], UPLOAD["header_row"], d["row"], o["A_row"], o["B_row"])
-    base = os.path.splitext(UPLOAD["filename"])[0] + "_row_AB"
+    rows = _file_rows(d, cols)
+    base = os.path.splitext(UPLOAD["filename"])[0] + ("_row_AB_all_conditions" if method == "all" else "_row_AB")
     if request.args.get("fmt") == "csv":
         import csv, io
         buf = io.StringIO()
