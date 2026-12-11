@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zirconia O₂ · Table and charts</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.wrap{max-width:1500px}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chartgrid{display:grid;gap:16px;margin-top:16px}
+.cc{background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.cc.full{grid-column:1/-1}
+.cc-h{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.cc-h input.title{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:600 14px var(--sans)}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.opts .field{margin:0}.opts label.f{font-size:11.5px;margin-bottom:4px}
+.opts .inp{height:32px}.opts .inp input,.opts .inp select{font-size:12.5px}
+.ys{display:flex;flex-wrap:wrap;gap:4px;max-height:84px;overflow:auto;padding:4px;border:1px solid var(--line-2);border-radius:8px}
+.ys label{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--text-2);padding:2px 8px;border-radius:999px;border:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.ys label:has(input:checked){color:var(--text);border-color:#3a5a8a;background:#0d1626}
+.ys input{margin:0}
+details.more summary{cursor:pointer;color:var(--text-2);font-size:12.5px;margin:2px 0 8px}
+.ibtn{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line-2);background:#000;color:var(--text-2);cursor:pointer;font-size:12px}
+.ibtn:hover{color:var(--text);border-color:var(--line-3)}
+@media (max-width:900px){.opts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">O₂</span>Zirconia <span class="sub" id="sub">· table and charts</span></div>
+  <nav class="tabs"><a href="#charts">Charts</a><a href="#table">Table</a></nav>
+  <a class="btn" href="/">← Fit page</a>
+</header>
+<main class="wrap">
+  <div class="hero" style="margin-bottom:18px"><h1 style="font-size:24px" id="ttl">Table and charts</h1><p id="info">Loading…</p></div>
+
+  <section class="panel" id="charts">
+    <div class="panel-h"><span class="num">1</span><div><h2>Charts</h2><p>Pick any column for x and one or more for y. Add as many charts as you like. Your charts are remembered for this file.</p></div>
+      <div class="act">
+        <div class="inp" style="width:150px;height:34px"><select id="layout"><option value="1">1 per row</option><option value="2" selected>2 per row</option><option value="3">3 per row</option></select></div>
+        <button class="btn primary" id="add" type="button">+ Add chart</button></div></div>
+    <div class="panel-b">
+      <div class="cbar"><span class="note">Quick add:</span>
+        <button class="btn chip" data-q="A" type="button">A_row vs pressure</button>
+        <button class="btn chip" data-q="B" type="button">B_row vs pressure</button>
+        <button class="btn chip" data-q="C" type="button">Per-row values vs O₂ %</button>
+        <button class="btn chip" id="clearCharts" type="button">Remove all charts</button></div>
+      <div class="chartgrid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="table">
+    <div class="panel-h"><span class="num">2</span><div><h2>Table</h2><p>Every row and column of your file with the per-row values at the end (blue). Click a column title to sort.</p></div></div>
+    <div class="panel-b">
+      <div class="row" style="margin-bottom:10px">
+        <div class="inp" style="width:260px;height:34px"><input id="q" placeholder="Search any value…"></div>
+        <label class="btn chip"><input type="checkbox" id="only"> Only rows with per-row values</label>
+        <div class="inp" style="width:130px;height:34px"><select id="per"><option>50</option><option selected>100</option><option>250</option><option value="1000000">All</option></select></div>
+        <span class="note" id="tinfo"></span></div>
+      <div class="tbl" style="max-height:640px"><table id="t"></table></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="prev" type="button">← Previous</button><span class="note" id="page"></span><button class="btn" id="next" type="button">Next →</button></div>
+    </div>
+  </section>
+</main>
+<footer>Opened from “One A, B for every row” · no CDN, works offline</footer>
+<div class="toast" id="toast"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/table.js"></script>
+</body>
+</html>

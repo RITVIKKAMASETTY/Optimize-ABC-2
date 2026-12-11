@@ -53,6 +53,7 @@ function raShow(model, method){
     <div class="row" style="margin-bottom:16px">
       <a class="btn primary" href="/api/rowab/download?${q}&fmt=xlsx">Download Excel · all columns + A_row, B_row</a>
       <a class="btn" href="/api/rowab/download?${q}&fmt=csv">Download CSV</a>
+      <a class="btn" href="/static/table.html?${q}" target="_blank" rel="noopener">Open table &amp; charts in new tab ↗</a>
       <span class="note">Every row and column of ${esc(RES.filename)}, with A_row and B_row added at the end.</span></div>
     <div class="grid g2">
       <div class="card"><div class="card-h"><h3>A_row vs pressure</h3></div><p class="desc">Each point is one row. Dashed line = global A.</p><div id="raA" style="min-height:260px"></div></div>
@@ -79,7 +80,7 @@ async function raTable(model, method){
     Object.assign(RT, {cols:t.columns, rows:t.rows, added:t.added, page:0, sort:null, dir:1});
     const names = t.added.map(a => a.name).join(", ");
     $("#raFull").innerHTML = `
-      <div class="card-h" style="margin-bottom:10px"><h3>Full table · ${t.rows.length} rows · your ${t.columns.length - 1 - t.added.length} columns + ${t.added.length} per-row columns</h3></div>
+      <div class="card-h" style="margin-bottom:10px"><a class="btn" style="order:2" href="/static/table.html?model=${encodeURIComponent(model)}&method=${method}" target="_blank" rel="noopener">Open in new tab with charts ↗</a><h3>Full table · ${t.rows.length} rows · your ${t.columns.length - 1 - t.added.length} columns + ${t.added.length} per-row columns</h3></div>
       <p class="hint">Every row and column of your file, with ${esc(names)} at the end, exactly as in the download. Click a column title to sort.
         Blank per-row values = row removed by the filter or not usable.</p>
       <div class="row" style="margin-bottom:10px">
@@ -147,7 +148,8 @@ function raShowAll(){
         to absorb the whole difference, so that condition is unstable per row. Prefer the columns with a narrow range.` : ""}</p>
     <div class="row" style="margin:12px 0 16px">
       <a class="btn primary" href="/api/rowab/download?${q}&fmt=xlsx">Download Excel · all columns + ${cols.length} per-row columns</a>
-      <a class="btn" href="/api/rowab/download?${q}&fmt=csv">Download CSV</a></div>
+      <a class="btn" href="/api/rowab/download?${q}&fmt=csv">Download CSV</a>
+      <a class="btn" href="/static/table.html?${q}" target="_blank" rel="noopener">Open table &amp; charts in new tab ↗</a></div>
     <div class="card"><div class="card-h"><h3>Per-row values vs pressure</h3>
         <div class="inp mini" style="width:220px"><select id="raPick">${cols.map((c,i) => `<option value="${i}">${esc(c.name)}</option>`).join("")}</select></div></div>
       <p class="desc">Each point is one row. Dashed line = that condition's global value.</p><div id="raAll" style="min-height:280px"></div></div>
