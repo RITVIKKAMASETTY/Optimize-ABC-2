@@ -1,8 +1,8 @@
 "use strict";
 /* Detail page for one condition: every row, per-concentration breakdown, how the fit was found. */
 const KEY = decodeURIComponent(location.pathname.split("/").pop());
-const MCOL = {theory:"#6e6e6e", A_only:"#3987e5", B_only:"#199e70", AB:"#d95926", K:"#c98500", avg:"#ededed", custom:"#e87ba4"};
-const SHORT = {theory:"Theory", A_only:"1 · Optimize A", B_only:"2 · Optimize B", AB:"3 · Optimize A, B", K:"4 · Optimize K", avg:"Average", custom:"Custom A, B"};
+const MCOL = {theory:"#6e6e6e", A_only:"#3987e5", B_only:"#199e70", AB:"#d95926", K:"#c98500", avg:"#ededed", note:"#9085e9", custom:"#e87ba4"};
+const SHORT = {theory:"Theory", A_only:"1 · Optimize A", B_only:"2 · Optimize B", AB:"3 · Optimize A, B", K:"4 · Optimize K", avg:"Average", note:"5 · Notebook fit", custom:"Custom A, B"};
 const WHAT = {
   theory: ["Nothing is optimized: A = B = 1 (the textbook Bosanquet combination).", "1/Deff = 1/Dk + 1/Db"],
   A_only: ["Only A is optimized; B is fixed at 1.", "1/Deff = A/Dk + 1/Db"],
@@ -10,6 +10,7 @@ const WHAT = {
   AB: ["A and B are optimized together.", "1/Deff = A/Dk + B/Db"],
   K: ["One factor K multiplies the whole Bosanquet sum (A = B = K).", "K/Deff = 1/Dk + 1/Db   ⇔   1/Deff = K/Dk + K/Db"],
   avg: ["A and B are the averages of conditions 1–4. Nothing is optimized directly.", "1/Deff = A_avg/Dk + B_avg/Db"],
+  note: ["The fit from the sensor notebook: a straight-line least-squares fit on 1/Deff.", "y = A·x1 + B·x2,   y = 1/Deff,  x1 = 1/Dk,  x2 = 1/Db"],
   custom: ["Your own A and B, applied to every row of the uploaded file. Nothing is optimized.", "1/Deff = A/Dk + B/Db"],
 };
 let RES = null, M = null, SORT = {col:"row", dir:1}, MINERR = 0;
@@ -89,6 +90,9 @@ function render(target){
         ${four.map(x => `<tr><td class="l"><a href="/condition/${x.key}">${esc(x.label)}</a></td><td>${fmt(x.A,5)}</td><td>${fmt(x.B,5)}</td><td>${fx(x.metrics.RMSE,3)}</td></tr>`).join("")}
         <tr class="best"><td class="l">Average</td><td>${fmt(m.A,5)}</td><td>${fmt(m.B,5)}</td><td>${fx(mt.RMSE,3)}</td></tr></tbody></table></div>
       <div class="eq">A_avg = (${four.map(x=>fmt(x.A,4)).join(" + ")}) / 4 = ${fmt(m.A,5)}<br>B_avg = (${four.map(x=>fmt(x.B,4)).join(" + ")}) / 4 = ${fmt(m.B,5)}</div>`;
+  } else if (m.key === "note"){
+    how = `<p class="note">Each row gives y = 1/Deff = −4FSP·ln(1 − C/100) / (I·R·T·L), x1 = 1/Dk and x2 = 1/Db. A and B minimize <b>Σ (y − A·x1 − B·x2)²</b> over the ${n} rows, in one exact step.
+      Condition 3 uses the same formula but minimizes the error in O₂ % instead, so its A and B differ slightly.</p>`;
   } else if (m.key === "custom"){
     const rows = [...r.models, m].sort((a,b) => a.metrics.RMSE - b.metrics.RMSE);
     const rank = rows.findIndex(x => x === m) + 1;

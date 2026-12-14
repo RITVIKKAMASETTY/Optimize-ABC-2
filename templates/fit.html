@@ -65,7 +65,9 @@
       <p class="hint">Rows that fail any filter are left out. Leave the column empty for no filter.</p>
       <div id="filters"></div>
       <button class="btn" id="addFilter" type="button">+ Add filter</button>
-      <details class="consts"><summary>Sensor constants — placeholders, set them to your sensor's values</summary><div class="params" id="consts"></div></details>
+      <details class="consts"><summary>Sensor constants and formulas</summary>
+        <div style="padding:0 14px"><div class="eq">Dk = (2/3)·a·√(8RT / πM)<br>Db1 = D0·(T/273)^α &nbsp;&nbsp; Db = Db1 / P &nbsp; (P in bar)<br>1/Deff = A/Dk + B/Db &nbsp;&nbsp; S = π·a²<br>R = 8.3135 &nbsp; F = 96485</div>
+        <p class="hint">Same formulas and values as the sensor notebook: 1/Dk = 5142.73 and 1/Db = 8415×10⁻³·P, with P in mbar. M is entered as 32 to match it.</p></div><div class="params" id="consts"></div></details>
     </div>
     <div class="foot"><button class="btn primary lg" id="run" type="button">Run the 4 optimizations</button><span class="note" id="runMsg"></span></div>
   </section>

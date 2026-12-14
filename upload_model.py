@@ -3,7 +3,7 @@
 Model (same physics as before, no extra correction):
     C = 100 * [1 - exp(-(I R T L / 4 F S P) * (A/Dk + B/Db))]
     Dk = (2a/3) sqrt(8RT / (pi M))            Knudsen diffusion
-    Db = D0 (T/273)^alpha (P0/P)             bulk diffusion
+    Db = Db1 / P,  Db1 = D0 (T/273)^alpha    bulk diffusion, P in bar
 
 Four fitting conditions:
     1. Optimize A, B = 1
@@ -21,20 +21,25 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-F_CONST = 96485.33212       # C/mol
-R_CONST = 8.314462618       # J/(mol K)
+# Values from the sensor notebook.
+F_CONST = 96485.0           # C/mol
+R_CONST = 8.3135            # J/(mol K)
+PI = math.pi               # reproduces the notebook values 5142.73 and 7911.1
 
-# Sensor constants (placeholders; replace with the real sensor values).
 DEFAULT_CONSTANTS = {
-    "T_fixed": 973.15,    # K, used when no temperature column is chosen
-    "a": 5.0e-7,          # m, pore radius
-    "S": 1.0e-10,         # m^2, diffusion cross-section
-    "L": 1.0e-3,          # m, diffusion barrier thickness
-    "M": 0.031998,        # kg/mol, O2 molar mass
-    "D0": 1.8e-5,         # m^2/s, O2 bulk diffusivity at 273 K and P0
-    "alpha": 1.75,        # temperature exponent
-    "P0": 101325.0,       # Pa, reference pressure of D0
+    "T_fixed": 823.0,     # K (550 C), used when no temperature column is chosen
+    "a": 12.5e-6,         # m, microhole radius (the area S = PI a^2 is always calculated from it)
+    "L": 350e-6,          # m, microhole length
+    "M": 32.0,            # O2 molecular weight as used in the notebook (1/Dk = 5142.73). Strict SI would be 0.032 kg/mol
+    "D0": 1.98e-5,        # m^2/s, reference diffusion coefficient
+    "alpha": 1.624,       # temperature exponent
 }
+
+
+def with_area(c):
+    """Microhole area S = PI a^2, never entered separately so it cannot disagree with a."""
+    return {**c, "S": PI * c["a"] ** 2}
+
 
 UNITS = {
     "voltage": {"V": 1.0, "mV": 1e-3, "uV": 1e-6},
@@ -204,7 +209,7 @@ def prepare(names, body, mapping, filters, units, consts):
 
     V = col(mapping["voltage"]) * UNITS["voltage"][units.get("voltage", "V")]
     Rr = col(mapping["resistance"]) * UNITS["resistance"][units.get("resistance", "ohm")]
-    P = col(mapping["pressure"]) * UNITS["pressure"][units.get("pressure", "kPa")]
+    P = col(mapping["pressure"]) * UNITS["pressure"][units.get("pressure", "mbar")]
     C = col(mapping["concentration"]) * UNITS["concentration"][units.get("concentration", "%")]
     if mapping.get("temperature") in idx:
         T = col(mapping["temperature"])
@@ -229,11 +234,12 @@ def prepare(names, body, mapping, filters, units, consts):
 
 # ---------------------------------------------------------------- physics
 def knudsen_D(T, c):
-    return (2.0 * c["a"] / 3.0) * np.sqrt(8.0 * R_CONST * T / (math.pi * c["M"]))
+    return (2.0 * c["a"] / 3.0) * np.sqrt(8.0 * R_CONST * T / (PI * c["M"]))
 
 
 def bulk_D(T, P, c):
-    return c["D0"] * (T / 273.0) ** c["alpha"] * (c["P0"] / P)
+    """Db = Db1/P with P in bar (P arrives in Pa). Notebook form: 1/Db = 8415e-3 * P[mbar]."""
+    return c["D0"] * (T / 273.0) ** c["alpha"] / (P / 1e5)
 
 
 def basis(I, P, T, c):
@@ -295,21 +301,22 @@ def fit_condition(key, I, P, T, C, c):
     every factor positive)."""
     p, q = basis(I, P, T, c)
     X = -np.log(1.0 - C / 100.0)
+    ex = lambda v: math.exp(min(max(float(v), -30.0), 30.0))      # a too-large trial step must not overflow
     pos = lambda v: max(float(v), 1e-9)
     if key == "A_only":
         x0 = [math.log(pos(p @ (X - q) / (p @ p)))]
-        AB = lambda t: (math.exp(t[0]), 1.0)
+        AB = lambda t: (ex(t[0]), 1.0)
     elif key == "B_only":
         x0 = [math.log(pos(q @ (X - p) / (q @ q)))]
-        AB = lambda t: (1.0, math.exp(t[0]))
+        AB = lambda t: (1.0, ex(t[0]))
     elif key == "AB":
         sol = np.linalg.lstsq(np.column_stack([p, q]), X, rcond=None)[0]
         x0 = [math.log(pos(sol[0])), math.log(pos(sol[1]))]
-        AB = lambda t: (math.exp(t[0]), math.exp(t[1]))
+        AB = lambda t: (ex(t[0]), ex(t[1]))
     else:   # K
         s = p + q
         x0 = [math.log(pos(s @ X / (s @ s)))]
-        AB = lambda t: (math.exp(t[0]), math.exp(t[0]))
+        AB = lambda t: (ex(t[0]), ex(t[0]))
     best = None
     for name, start in (("straight-line least squares", x0), ("theory A = B = 1", [0.0] * len(x0))):
         t, hist, xs = levenberg_marquardt(lambda t: conc(I, P, T, *AB(t), c) - C, start)
@@ -320,6 +327,17 @@ def fit_condition(key, I, P, T, C, c):
     steps = [{"it": i, "A": AB(x)[0], "B": AB(x)[1], "SSE": h, "RMSE": math.sqrt(h / len(C))}
              for i, (x, h) in enumerate(zip(best[2], best[1]))]
     return A, B, best[1], {"linear_A": sA, "linear_B": sB, "start_used": best[3], "steps": steps}
+
+
+def fit_notebook(I, P, T, C, c):
+    """The notebook's fit: y = A x1 + B x2 with y = 1/Deff = -4FSP ln(1 - C/100)/(I R T L), x1 = 1/Dk, x2 = 1/Db.
+    Ordinary least squares on 1/Deff, one exact step."""
+    x1, x2 = 1.0 / knudsen_D(T, c), 1.0 / bulk_D(T, P, c)
+    y = -4.0 * F_CONST * c["S"] * P * np.log(1.0 - C / 100.0) / (I * R_CONST * T * c["L"])
+    (A, B), _, rank, _ = np.linalg.lstsq(np.column_stack([x1 * np.ones_like(P), x2]), y, rcond=None)
+    if rank < 2:
+        raise ValueError("A and B cannot be separated: the chosen rows all have the same pressure.")
+    return float(A), float(B)
 
 
 def metrics(pred, C):
@@ -358,6 +376,8 @@ def fit_all(d, c):
     B_avg = float(np.mean([mm["B"] for mm in four]))
     models.append({"key": "avg", "label": "Average of 1–4 (A_avg, B_avg)", "A": A_avg, "B": B_avg,
                    "iterations": 0, "history": []})
+    A, B = fit_notebook(I, P, T, C, c)       # shown separately; not part of the average of 1-4
+    models.append({"key": "note", "label": "5. Notebook fit (y = A·x1 + B·x2)", "A": A, "B": B, "iterations": 0, "history": []})
     for mm in models:
         pred = conc(I, P, T, mm["A"], mm["B"], c)
         mm["pred"] = pred.tolist()
@@ -368,6 +388,9 @@ def fit_all(d, c):
 
 def run(names, body, mapping, filters, units, consts):
     c = {**DEFAULT_CONSTANTS, **{k: float(v) for k, v in (consts or {}).items() if k in DEFAULT_CONSTANTS}}
+    if any(not math.isfinite(v) or v <= 0 for v in c.values()):
+        raise ValueError("Every sensor constant must be a number greater than 0.")
+    c = with_area(c)
     d = prepare(names, body, mapping, filters, units, c)
     models = fit_all(d, c)
     return {
@@ -388,7 +411,7 @@ def run(names, body, mapping, filters, units, consts):
 def predict(V, R, P, T, A, B, units, c):
     """One reading in the user's units -> concentration (%)."""
     I = V * UNITS["voltage"][units.get("voltage", "V")] / (R * UNITS["resistance"][units.get("resistance", "ohm")])
-    Pp = P * UNITS["pressure"][units.get("pressure", "kPa")]
+    Pp = P * UNITS["pressure"][units.get("pressure", "mbar")]
     Tk = (T + 273.15 if units.get("temperature", "C") == "C" else T) if T is not None else c["T_fixed"]
     return {"C": float(conc(I, Pp, Tk, A, B, c)), "I_uA": I * 1e6, "P_kPa": Pp / 1e3, "T_K": Tk}
 

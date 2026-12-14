@@ -5,14 +5,15 @@ let UP = null, RES = null, PICK = "avg";
 const ROLES = [
   ["voltage", "O₂ path voltage", "Voltage across the resistor", true, [["V","V"],["mV","mV"],["uV","µV"]]],
   ["resistance", "Resistance", "Used for I = V / R", true, [["ohm","Ω"],["kohm","kΩ"],["Mohm","MΩ"]]],
-  ["pressure", "Pressure", "Gas pressure", true, [["kPa","kPa"],["Pa","Pa"],["bar","bar"],["mbar","mbar"],["atm","atm"],["psi","psi"],["Torr","Torr"]]],
+  ["pressure", "Pressure", "Gas pressure", true, [["mbar","mbar"],["bar","bar"],["Pa","Pa"],["kPa","kPa"],["atm","atm"],["psi","psi"],["Torr","Torr"]]],
   ["concentration", "Known O₂ concentration", "The value to match", true, [["%","%"],["fraction","fraction 0–1"],["ppm","ppm"]]],
   ["temperature", "Temperature", "For the physics; empty = fixed value", false, [["C","°C"],["K","K"]]],
 ];
-const CONSTS = [["T_fixed","Fixed temperature","K"],["a","Pore radius a","m"],["S","Cross-section S","m²"],["L","Thickness L","m"],
-  ["M","O₂ molar mass M","kg/mol"],["D0","Diffusivity D0","m²/s"],["alpha","Temperature exponent α","—"],["P0","Reference pressure P0","Pa"]];
-const MCOL = {theory:"#6e6e6e", A_only:"#3987e5", B_only:"#199e70", AB:"#d95926", K:"#c98500", avg:"#ededed"};
-const SHORT = {theory:"Theory", A_only:"1 · A", B_only:"2 · B", AB:"3 · A, B", K:"4 · K", avg:"Average"};
+const CONSTS = [["T_fixed","Temperature T (if no column)","K"],["a","Microhole radius a","m"],["L","Microhole length L","m"],
+  ["M","O₂ molecular weight M","g/mol"],["D0","Reference diffusion coefficient D0","m²/s"],["alpha","Temperature exponent α","—"]];
+const CONST_VERSION = 3;   // raise when the default constants change, so old saved ones are ignored
+const MCOL = {theory:"#6e6e6e", A_only:"#3987e5", B_only:"#199e70", AB:"#d95926", K:"#c98500", avg:"#ededed", note:"#9085e9"};
+const SHORT = {theory:"Theory", A_only:"1 · A", B_only:"2 · B", AB:"3 · A, B", K:"4 · K", avg:"Average", note:"5 · Notebook"};
 const FACT = {voltage:{V:1,mV:1e-3,uV:1e-6}, resistance:{ohm:1,kohm:1e3,Mohm:1e6},
   pressure:{Pa:1,kPa:1e3,bar:1e5,mbar:100,atm:101325,psi:6894.757,Torr:133.322}};
 function card(id, title, desc, h){ return `<div class="card"><div class="card-h"><h3>${title}</h3></div><p class="desc">${desc}</p><div id="${id}" style="min-height:${h||260}px"></div></div>`; }
@@ -78,8 +79,11 @@ function buildForm(){
   document.querySelectorAll("[data-role]").forEach(s => s.addEventListener("change", () => s.closest(".maprow").classList.remove("miss")));
   $("#filters").innerHTML = "";
   (mem.filters && mem.filters.length ? mem.filters : [{column:"", op:">", value:495}]).forEach(addFilter);
-  const cst = {...UP.constants, ...(mem.constants||{})};
-  $("#consts").innerHTML = CONSTS.map(([k,l,un]) => `<div class="field"><label class="f">${l}</label><div class="inp"><input data-const="${k}" type="number" step="any" value="${cst[k]}"><span class="unit">${un}</span></div></div>`).join("");
+  const cst = {...UP.constants, ...(mem.constVersion === CONST_VERSION ? mem.constants : {})};
+  $("#consts").innerHTML = CONSTS.map(([k,l,un]) => `<div class="field"><label class="f">${l}</label><div class="inp"><input data-const="${k}" type="number" step="any" value="${cst[k]}"><span class="unit">${un}</span></div></div>`).join("")
+    + `<div class="field"><label class="f">Microhole area S = π·a² (calculated)</label><div class="inp"><input id="constS" disabled><span class="unit">m²</span></div></div>`;
+  const aIn = $('[data-const="a"]'), showS = () => { $("#constS").value = (Math.PI * Number(aIn.value) ** 2).toExponential(5); };
+  aIn.addEventListener("input", showS); showS();
 }
 function addFilter(f){
   f = f || {column:"", op:">", value:""};
@@ -109,7 +113,7 @@ $("#run").onclick = async () => {
   const missing = ROLES.filter(r => r[3] && !body.mapping[r[0]]);
   missing.forEach(r => $(`[data-row="${r[0]}"]`).classList.add("miss"));
   if (missing.length){ $("#runMsg").textContent = "Choose a column for: " + missing.map(r=>r[1]).join(", "); return; }
-  localStorage.setItem(memKey(), JSON.stringify(body));
+  localStorage.setItem(memKey(), JSON.stringify({...body, constVersion: CONST_VERSION}));
   $("#run").disabled = true; $("#runMsg").textContent = "Optimizing…";
   try {
     RES = await api("/api/fit", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});

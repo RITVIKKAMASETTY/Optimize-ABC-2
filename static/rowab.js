@@ -5,7 +5,7 @@ const RA_HOW = {
   scale: "Each row keeps the global ratio A/B and both are multiplied by one factor, chosen so the row's predicted O₂ equals its known O₂ exactly. Simple, but A and B always move together.",
   all: "Every condition, each row reproducing its known O₂ exactly. 1 (B = 1): A_row = (X − q)/p. 2 (A = 1): B_row = (X − p)/q. 4 (A = B = K): K_row = X/(p + q). These have one unknown, so one row fixes it. 3 (A and B) and the average have two unknowns, so each row gets the smallest change from that condition's global A, B. X = −ln(1 − C/100); p and q are the row's Knudsen and bulk terms. (The “Global A, B” choice is not used here.)",
 };
-const raShort = {theory:"Theory (A = B = 1)", A_only:"1 · Optimize A", B_only:"2 · Optimize B", AB:"3 · Optimize A and B", K:"4 · Optimize K", avg:"Average of 1–4"};
+const raShort = {theory:"Theory (A = B = 1)", A_only:"1 · Optimize A", B_only:"2 · Optimize B", AB:"3 · Optimize A and B", K:"4 · Optimize K", avg:"Average of 1–4", note:"5 · Notebook fit"};
 let RA = null;
 const FIXED_HOW = {
   A_only: "Condition 1 keeps B = 1 for every row, so only A is found per row: A_row = (X − q)/p, which reproduces each row's O₂ exactly. B_row stays 1. (The method choice does not apply: one unknown, one exact answer.)",

@@ -1,4 +1,4 @@
-Time (s),Heater Temperature (C),O2 Path Voltage (mV),Resistance (ohm),Pressure (kPa),O2 Concentration (%)
+Time (s),Heater Temperature (C),O2 Path Voltage (mV),Resistance (ohm),Pressure (mbar),O2 Concentration (%)
 0,479.6,22.0429,2200.0,549.0,21
 5,449.2,14.5551,2200.0,250.5,21
 10,482.6,11.1841,2200.0,106.0,21
