@@ -1,2 +1,3 @@
 flask
 numpy
+https://chatgpt.com/share/6b236fa6-4488-83e8-9b85-c7970f2317a3?ogimg=plain
