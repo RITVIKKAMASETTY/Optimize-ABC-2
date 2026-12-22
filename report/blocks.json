@@ -1,0 +1,3398 @@
+[
+ {
+  "kind": "title",
+  "blocks": [
+   {
+    "type": "title",
+    "cls": "t-small",
+    "runs": [
+     {
+      "t": "Internship Report on"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-big",
+    "runs": [
+     {
+      "t": "Physics-Based Estimation of Oxygen Concentration from a Zirconia Sensor Using Optimized Diffusion Coefficients"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-at",
+    "runs": [
+     {
+      "t": "AT"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-lab",
+    "runs": [
+     {
+      "t": "Defence Bio-Engineering & Electro Medical Laboratory (DEBEL)",
+      "b": true
+     },
+     {
+      "br": true
+     },
+     {
+      "t": "Defence Research and Development Organisation (DRDO)",
+      "b": true
+     },
+     {
+      "br": true
+     },
+     {
+      "t": "C.V. Raman Nagar, Bangalore - 560093"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-sub",
+    "runs": [
+     {
+      "t": "Submitted by"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-name",
+    "runs": [
+     {
+      "t": "Ritvik K"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-inst",
+    "runs": [
+     {
+      "t": "B.E., Artificial Intelligence and Machine Learning"
+     },
+     {
+      "br": true
+     },
+     {
+      "t": "Dayananda Sagar College of Engineering, Bengaluru"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-sub",
+    "runs": [
+     {
+      "t": "Under the Guidance of"
+     }
+    ]
+   },
+   {
+    "type": "title",
+    "cls": "t-guide",
+    "runs": [
+     {
+      "t": "Amrit Roy, Scientist ‘E’"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "page",
+  "blocks": [
+   {
+    "type": "h1",
+    "num": "",
+    "text": "Declaration",
+    "numbered": false
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "I, "
+     },
+     {
+      "t": "Ritvik K",
+      "b": true
+     },
+     {
+      "t": ", hereby declare that the work presented in this report titled "
+     },
+     {
+      "t": "\"Physics-Based Estimation of Oxygen Concentration from a Zirconia Sensor Using Optimized Diffusion Coefficients\"",
+      "i": true
+     },
+     {
+      "t": " is my original work carried out during my "
+     },
+     {
+      "t": "internship",
+      "b": true
+     },
+     {
+      "t": " at the "
+     },
+     {
+      "t": "Defence Bio-Engineering & Electro Medical Laboratory (DEBEL)",
+      "b": true
+     },
+     {
+      "t": ", a constituent laboratory of the "
+     },
+     {
+      "t": "Defence Research and Development Organisation (DRDO)",
+      "b": true
+     },
+     {
+      "t": ", Ministry of Defence, Government of India."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "I further declare that this work has not been submitted to any other institution or university for the award of any degree, diploma, or certificate. All information from other sources has been duly acknowledged, and the software developed in this project is available for review and reproducibility."
+     }
+    ]
+   },
+   {
+    "type": "sig",
+    "runs": [
+     {
+      "t": "Ritvik K",
+      "b": true
+     },
+     {
+      "br": true
+     },
+     {
+      "t": "Signature",
+      "b": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "page",
+  "blocks": [
+   {
+    "type": "h1",
+    "num": "",
+    "text": "Acknowledgement",
+    "numbered": false
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "I, "
+     },
+     {
+      "t": "Ritvik K",
+      "b": true
+     },
+     {
+      "t": ", would like to express my sincere gratitude to the following individuals and institutions for their invaluable support and guidance during my internship at the "
+     },
+     {
+      "t": "Defence Bio-Engineering & Electro Medical Laboratory (DEBEL)",
+      "b": true
+     },
+     {
+      "t": ", a constituent laboratory of the "
+     },
+     {
+      "t": "Defence Research and Development Organisation (DRDO)",
+      "b": true
+     },
+     {
+      "t": ", Ministry of Defence, Government of India."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "I extend my heartfelt thanks to "
+     },
+     {
+      "t": "Dr. R. Indushekar",
+      "b": true
+     },
+     {
+      "t": ", Director, DEBEL, for providing me with the opportunity to intern at this prestigious laboratory."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "I am grateful to "
+     },
+     {
+      "t": "Dr. A. Aparna G. Sastry",
+      "b": true
+     },
+     {
+      "t": ", Scientist ‘F’, Group Head (HRD), for the constant support and assistance throughout my internship, which greatly facilitated a smooth learning experience."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "My deepest appreciation goes to my mentor, "
+     },
+     {
+      "t": "Mr. Amrit Roy",
+      "b": true
+     },
+     {
+      "t": ", Scientist ‘E’, DEBEL, for the guidance, insightful suggestions and continuous encouragement throughout this project. The expertise and timely feedback I received were instrumental in shaping the direction and successful completion of this project, from the sensor physics to the choice of constants and the interpretation of the measurements."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "I also wish to acknowledge "
+     },
+     {
+      "t": "Dayananda Sagar College of Engineering, Bengaluru",
+      "b": true
+     },
+     {
+      "t": ", and the Department of Artificial Intelligence and Machine Learning for providing me with the opportunity to pursue this internship. The emphasis on practical, hands-on learning significantly contributed to my professional growth during this period."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "page",
+  "blocks": [
+   {
+    "type": "h1",
+    "num": "",
+    "text": "Abstract",
+    "numbered": false
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "This report documents the work performed during my internship on the estimation of oxygen concentration from a zirconia limiting-current oxygen sensor. The sensor current is described by a diffusion model in which oxygen reaches the electrode through a microhole by a combination of Knudsen and bulk (molecular) diffusion. Because the ideal theory does not reproduce the measured currents, two correction coefficients, A for the Knudsen term and B for the bulk term, were introduced into the Bosanquet relation and estimated from experimental data. Measurements at 27 pressures between 56.89 and 595 mbar and 14 oxygen concentrations between 21 % and 95 % were used. Five fitting strategies were compared: optimizing A alone, B alone, A and B together, a single common factor, and a linear least-squares fit on the effective diffusion coefficient. Optimizing A and B together gave the lowest error, A = 1.239 and B = 11.094, with a root-mean-square error of 2.65 % O"
+     },
+     {
+      "t": "2",
+      "sub": true
+     },
+     {
+      "t": " on 348 readings, against 34.6 % for the uncorrected theory. The remaining error is concentrated at 21 % and at the 80–85 % readings. An offline web application was also developed to load any measurement file, run all fits, compute per-reading coefficients and export the results."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "page",
+  "blocks": [
+   {
+    "type": "h1",
+    "num": "",
+    "text": "Contents",
+    "numbered": false
+   },
+   {
+    "type": "toc"
+   }
+  ]
+ },
+ {
+  "kind": "flow",
+  "blocks": [
+   {
+    "type": "h1",
+    "num": "1",
+    "text": "Introduction",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "Oxygen sensing is essential in combustion control, industrial process monitoring and life-support systems, where the oxygen content of a gas must be known quickly and reliably over a wide range of pressures. Zirconia-based limiting-current sensors are attractive for this purpose: an oxygen-ion-conducting zirconia electrolyte pumps oxygen away from the electrode, and a small diffusion barrier, here a microhole, limits the rate at which oxygen can reach it. The resulting limiting current depends on the oxygen concentration, the pressure and the temperature, so the concentration can be recovered from a current measurement."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "The physics of this barrier is well known in outline. Depending on the pressure and the hole size, oxygen moves either by Knudsen diffusion, where molecules collide mostly with the walls, or by bulk (molecular) diffusion, where they collide mostly with each other, and in practice by a mixture of both. In a real sensor, however, fabrication tolerances, the electrode and the operating conditions mean that the ideal equations do not reproduce the measured currents exactly."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "The objective of this internship was therefore to build a physics-based inverse model that predicts the oxygen concentration from the measured pressure and current, and to calibrate it on experimental data. Two correction coefficients, A for the Knudsen term and B for the bulk term, were introduced into the diffusion relation and estimated by optimization, so that the model keeps its physical structure rather than being replaced by a generic regression. The work covers the formulation of the model, the comparison of several fitting strategies, the analysis of where the remaining error comes from, and an offline software tool that makes the calibration repeatable on new measurement files."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "2",
+    "text": "Related Work",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "Gas-diffusion-limited solid-electrolyte oxygen sensors were analysed by Dietz [1], who related the limiting current to the diffusion regime of the barrier and showed how the geometry of the diffusion path determines the sensor response. Usui et al. [2] described limiting-current zirconia sensors for high oxygen concentrations and the logarithmic dependence of the limiting current on concentration, −ln(1 − C/100), that also underlies the model used in this work."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "For diffusion through narrow pores in the transition between the Knudsen and molecular regimes, the effective diffusion coefficient is commonly approximated by the Bosanquet relation, in which the resistances of the two mechanisms add, 1/D"
+     },
+     {
+      "t": "eff",
+      "sub": true
+     },
+     {
+      "t": " = 1/D"
+     },
+     {
+      "t": "k",
+      "sub": true
+     },
+     {
+      "t": " + 1/D"
+     },
+     {
+      "t": "b",
+      "sub": true
+     },
+     {
+      "t": " [3]. The temperature dependence of bulk diffusion coefficients, of the form T"
+     },
+     {
+      "t": "α",
+      "sup": true
+     },
+     {
+      "t": ", is well established from kinetic theory and empirical correlations [4]."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "Estimating physical coefficients from measurements is a non-linear least-squares problem. The Levenberg–Marquardt method [5, 6], which blends Gauss–Newton steps with gradient descent, is the standard choice for such problems and was used here. Together, these works provide the physical model and the numerical method on which the calibration in this report is built."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "3",
+    "text": "Dataset",
+    "numbered": true
+   },
+   {
+    "type": "h2",
+    "num": "3.1",
+    "text": "Overview",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The calibration data consist of limiting-current measurements of the zirconia sensor at 27 pressures between 56.89 and 595 mbar for 14 oxygen concentrations: 21, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85 and 95 %. This gives 378 readings, with currents between 8.1 and 238.6 µA. Figure 1 shows the measured current for every concentration."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "3.2",
+    "text": "Data Collection",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The sensor was operated at 823 K (550 °C). At each oxygen concentration the pressure was varied in steps and the limiting current was recorded. The readings were recorded by hand in the laboratory notebook and transcribed into an Excel workbook, with one column per concentration and one row per pressure. Separately, coefficients obtained on two sensor units, PST-18 and PST-20, were collected for comparison."
+     }
+    ]
+   },
+   {
+    "type": "fig",
+    "file": "fig1_current.png",
+    "w": 1452,
+    "h": 704,
+    "caption": [
+     {
+      "t": "Figure 1: Measured sensor current against pressure for each oxygen concentration. The 60 % series (faded) lies below the 55 % series at every pressure."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "3.3",
+    "text": "Format and Labels",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "Each reading has three values used by the model: the pressure P (mbar), the sensor current I (µA) and the known oxygen concentration C (%), which acts as the label to be reproduced. In the software tool developed for this work (Section 9), a reading can also be given as a voltage across a resistor, I = V/R, together with additional columns such as heater temperature or altitude, and any column can be used to filter the rows, for example to keep only readings with a heater temperature above 495 °C."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "3.4",
+    "text": "Data Quality",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "Three groups of readings were found to be inconsistent with the rest of the data and with the physics of the sensor:"
+     }
+    ]
+   },
+   {
+    "type": "ul",
+    "refs": false,
+    "items": [
+     [
+      {
+       "t": "the entire "
+      },
+      {
+       "t": "60 %",
+       "b": true
+      },
+      {
+       "t": " column has lower currents than the 55 % column at every pressure, and behaves like a concentration of about 49 %;"
+      }
+     ],
+     [
+      {
+       "t": "the first three "
+      },
+      {
+       "t": "95 %",
+       "b": true
+      },
+      {
+       "t": " readings (56.89, 62.65 and 65.71 mbar) are far below the rest of that column;"
+      }
+     ],
+     [
+      {
+       "t": "the "
+      },
+      {
+       "t": "80 %",
+       "b": true
+      },
+      {
+       "t": " and "
+      },
+      {
+       "t": "85 %",
+       "b": true
+      },
+      {
+       "t": " columns show sudden steps in current (for example 99.6 to 129.8 µA at 85 % between 128.5 and 144.2 mbar), which are not explained by the change in pressure."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "The 60 % column and the first three 95 % readings (30 readings) were excluded, leaving "
+     },
+     {
+      "t": "348",
+      "b": true
+     },
+     {
+      "t": " readings for calibration. The 80 % and 85 % columns were kept, but flagged for checking against the original notebook."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "3.5",
+    "text": "Relevance to the Study",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The dataset covers a wide range of pressures, which is what allows the Knudsen and bulk contributions to be separated: at low pressure the Knudsen term dominates the diffusion resistance, and at high pressure the bulk term does. The wide range of concentrations, from air (21 %) to nearly pure oxygen, makes it possible to test whether a single pair of coefficients describes the sensor over its whole operating range."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "4",
+    "text": "Methodology",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "This section describes the physical model, the correction coefficients, the optimization procedures and the evaluation metrics."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "4.1",
+    "text": "Physical Model",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The limiting current of the sensor is related to the effective diffusion coefficient of the microhole by"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq01.png",
+    "w": 189.33333333333334,
+    "h": 37.333333333333336,
+    "num": "(1)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "where S = π a"
+     },
+     {
+      "t": "2",
+      "sup": true
+     },
+     {
+      "t": " is the cross-sectional area of the microhole and L its length. The Knudsen and bulk diffusion coefficients are"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq02.png",
+    "w": 107.66666666666667,
+    "h": 40.0,
+    "num": "(2)"
+   },
+   {
+    "type": "eq",
+    "file": "eq03.png",
+    "w": 204.0,
+    "h": 39.0,
+    "num": "(3)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "with P in bar in the bulk term, so that the bulk diffusion coefficient falls in inverse proportion to pressure. The constants used are listed in Table 1. With these values, 1/D"
+     },
+     {
+      "t": "k",
+      "sub": true
+     },
+     {
+      "t": " = 5142.74 and 1/D"
+     },
+     {
+      "t": "b",
+      "sub": true
+     },
+     {
+      "t": " = 8415 × 10"
+     },
+     {
+      "t": "−3",
+      "sup": true
+     },
+     {
+      "t": " · P (P in mbar), and the prefactor 4FS/(RTL) is 7911.1 when I is in µA and P in mbar."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "caption": [
+     {
+      "t": "Table 1: Sensor and model constants."
+     }
+    ],
+    "rows": [
+     {
+      "head": true,
+      "cells": [
+       [
+        {
+         "t": "Symbol"
+        }
+       ],
+       [
+        {
+         "t": "Quantity"
+        }
+       ],
+       [
+        {
+         "t": "Value"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "T"
+        }
+       ],
+       [
+        {
+         "t": "Operating temperature"
+        }
+       ],
+       [
+        {
+         "t": "823 K (550 °C)"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "R"
+        }
+       ],
+       [
+        {
+         "t": "Gas constant"
+        }
+       ],
+       [
+        {
+         "t": "8.3135 J mol"
+        },
+        {
+         "t": "−1",
+         "sup": true
+        },
+        {
+         "t": " K"
+        },
+        {
+         "t": "−1",
+         "sup": true
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "F"
+        }
+       ],
+       [
+        {
+         "t": "Faraday constant"
+        }
+       ],
+       [
+        {
+         "t": "96485 C mol"
+        },
+        {
+         "t": "−1",
+         "sup": true
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "a"
+        }
+       ],
+       [
+        {
+         "t": "Microhole radius"
+        }
+       ],
+       [
+        {
+         "t": "12.5 × 10"
+        },
+        {
+         "t": "−6",
+         "sup": true
+        },
+        {
+         "t": " m"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "S"
+        }
+       ],
+       [
+        {
+         "t": "Microhole area, π a"
+        },
+        {
+         "t": "2",
+         "sup": true
+        }
+       ],
+       [
+        {
+         "t": "4.9087 × 10"
+        },
+        {
+         "t": "−10",
+         "sup": true
+        },
+        {
+         "t": " m"
+        },
+        {
+         "t": "2",
+         "sup": true
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "L"
+        }
+       ],
+       [
+        {
+         "t": "Microhole length"
+        }
+       ],
+       [
+        {
+         "t": "350 × 10"
+        },
+        {
+         "t": "−6",
+         "sup": true
+        },
+        {
+         "t": " m"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "M"
+        }
+       ],
+       [
+        {
+         "t": "Oxygen molecular weight"
+        }
+       ],
+       [
+        {
+         "t": "32"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "D"
+        },
+        {
+         "t": "0",
+         "sub": true
+        }
+       ],
+       [
+        {
+         "t": "Reference diffusion coefficient"
+        }
+       ],
+       [
+        {
+         "t": "1.98 × 10"
+        },
+        {
+         "t": "−5",
+         "sup": true
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "α"
+        }
+       ],
+       [
+        {
+         "t": "Temperature exponent"
+        }
+       ],
+       [
+        {
+         "t": "1.624"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "P"
+        }
+       ],
+       [
+        {
+         "t": "Pressure"
+        }
+       ],
+       [
+        {
+         "t": "input (mbar)"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "I"
+        }
+       ],
+       [
+        {
+         "t": "Sensor current"
+        }
+       ],
+       [
+        {
+         "t": "input (µA)"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "C"
+        }
+       ],
+       [
+        {
+         "t": "Oxygen concentration"
+        }
+       ],
+       [
+        {
+         "t": "input (%)"
+        }
+       ]
+      ]
+     }
+    ],
+    "narrow": true
+   },
+   {
+    "type": "h2",
+    "num": "4.2",
+    "text": "Modified Bosanquet Relation",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The two diffusion mechanisms are combined in series. In the ideal Bosanquet relation, 1/D"
+     },
+     {
+      "t": "eff",
+      "sub": true
+     },
+     {
+      "t": " = 1/D"
+     },
+     {
+      "t": "k",
+      "sub": true
+     },
+     {
+      "t": " + 1/D"
+     },
+     {
+      "t": "b",
+      "sub": true
+     },
+     {
+      "t": ". To account for the non-ideal behaviour of the real sensor, two correction coefficients are introduced:"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq04.png",
+    "w": 105.0,
+    "h": 37.333333333333336,
+    "num": "(4)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "A = B = 1 recovers the ideal theory. Substituting (4) into (1) and solving for C gives the inverse model used for prediction:"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq05.png",
+    "w": 271.6666666666667,
+    "h": 44.666666666666664,
+    "num": "(5)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "Only the pressure and current are needed at prediction time; the temperature and geometry are fixed by the sensor."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "4.3",
+    "text": "Optimization of A and B",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "For every calibration reading the model predicts a concentration, and the coefficients are chosen to minimize the sum of squared concentration errors:"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq06.png",
+    "w": 254.33333333333334,
+    "h": 39.0,
+    "num": "(6)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "The minimization uses the Levenberg–Marquardt method [5, 6]. At each iteration the step Δ in the parameters solves"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq07.png",
+    "w": 212.33333333333334,
+    "h": 30.0,
+    "num": "(7)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "where r is the vector of concentration errors and J its Jacobian. λ is reduced after a successful step and increased after a failed one. The search runs on log A and log B, which keeps both coefficients positive. It is started from two points, the ideal theory (A = B = 1) and a closed-form linear least-squares estimate, and the better result is kept. Five calibration conditions were compared:"
+     }
+    ]
+   },
+   {
+    "type": "ul",
+    "refs": false,
+    "items": [
+     [
+      {
+       "t": "Condition 1",
+       "b": true
+      },
+      {
+       "t": ": A optimized with B fixed at 1;"
+      }
+     ],
+     [
+      {
+       "t": "Condition 2",
+       "b": true
+      },
+      {
+       "t": ": B optimized with A fixed at 1;"
+      }
+     ],
+     [
+      {
+       "t": "Condition 3",
+       "b": true
+      },
+      {
+       "t": ": A and B optimized together;"
+      }
+     ],
+     [
+      {
+       "t": "Condition 4",
+       "b": true
+      },
+      {
+       "t": ": a single factor K = A = B, that is K/D"
+      },
+      {
+       "t": "eff",
+       "sub": true
+      },
+      {
+       "t": " = 1/D"
+      },
+      {
+       "t": "k",
+       "sub": true
+      },
+      {
+       "t": " + 1/D"
+      },
+      {
+       "t": "b",
+       "sub": true
+      },
+      {
+       "t": ";"
+      }
+     ],
+     [
+      {
+       "t": "Condition 5",
+       "b": true
+      },
+      {
+       "t": ": the linear least-squares fit used in the laboratory notebook, described below."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "The average of the coefficients from conditions 1 to 4 was also evaluated. Condition 5 rearranges (1) and (4) into a relation that is linear in A and B:"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq08.png",
+    "w": 472.0,
+    "h": 53.666666666666664,
+    "num": "(8)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "and solves it by ordinary least squares in one step. It minimizes the error in 1/D"
+     },
+     {
+      "t": "eff",
+      "sub": true
+     },
+     {
+      "t": " rather than in concentration, so its coefficients differ slightly from those of condition 3."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "4.4",
+    "text": "Per-Reading Coefficients",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "For analysis, a coefficient can also be computed for every individual reading so that the reading's known concentration is reproduced exactly. Writing the exponent of (5) as A·p + B·q, with"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq09.png",
+    "w": 369.0,
+    "h": 38.0,
+    "num": "(9)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "each reading gives one equation, A·p + B·q = X. When one coefficient is fixed it can be solved directly: A = (X − q)/p with B = 1, B = (X − p)/q with A = 1, and K = X/(p + q) when A = B. When both are free, the reading's coefficients are taken as the values closest, in relative terms, to the global A and B that satisfy the equation. With a = A"
+     },
+     {
+      "t": "row",
+      "sub": true
+     },
+     {
+      "t": "/A, b = B"
+     },
+     {
+      "t": "row",
+      "sub": true
+     },
+     {
+      "t": "/B, w"
+     },
+     {
+      "t": "1",
+      "sub": true
+     },
+     {
+      "t": " = A·p and w"
+     },
+     {
+      "t": "2",
+      "sub": true
+     },
+     {
+      "t": " = B·q:"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq10.png",
+    "w": 418.0,
+    "h": 34.333333333333336,
+    "num": "(10)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "Readings dominated by Knudsen diffusion (low pressure) mainly adjust A, and readings dominated by bulk diffusion (high pressure) mainly adjust B. These per-reading values use the known concentration and are therefore a diagnostic, not a prediction method."
+     }
+    ]
+   },
+   {
+    "type": "h2",
+    "num": "4.5",
+    "text": "Evaluation Metrics",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The fits were evaluated with the root-mean-square error, the mean absolute error and the coefficient of determination of the predicted concentration:"
+     }
+    ]
+   },
+   {
+    "type": "eq",
+    "file": "eq11.png",
+    "w": 257.3333333333333,
+    "h": 49.666666666666664,
+    "num": "(11)"
+   },
+   {
+    "type": "eq",
+    "file": "eq12.png",
+    "w": 215.66666666666666,
+    "h": 46.666666666666664,
+    "num": "(12)"
+   },
+   {
+    "type": "eq",
+    "file": "eq13.png",
+    "w": 224.0,
+    "h": 61.0,
+    "num": "(13)"
+   },
+   {
+    "type": "p",
+    "cls": [
+     "cont"
+    ],
+    "runs": [
+     {
+      "t": "To check that the coefficients generalize, a leave-one-pressure-out test was also run: the model is refitted without one pressure level and then used to predict the readings at that pressure, for every pressure in turn."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "5",
+    "text": "Results",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "Table 2 summarizes the coefficients and errors of all conditions on the 348 calibration readings. Optimizing A and B together (condition 3) gives the lowest error, "
+     },
+     {
+      "t": "A = 1.239",
+      "b": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "B = 11.094",
+      "b": true
+     },
+     {
+      "t": ", with an RMSE of "
+     },
+     {
+      "t": "2.65 % O",
+      "b": true
+     },
+     {
+      "t": "2",
+      "b": true,
+      "sub": true
+     },
+     {
+      "t": " and R"
+     },
+     {
+      "t": "2",
+      "sup": true
+     },
+     {
+      "t": " = 0.9853. The linear fit of condition 5 is very close (A = 1.270, B = 11.221, RMSE 2.69 %). The uncorrected theory has an RMSE of 34.6 %, which confirms that correction coefficients are required. The errors on unseen pressures are almost identical to the fitted errors, so the coefficients are not over-fitted to particular pressures. A search over about 42,000 pairs of A and B confirmed that no other pair gives a lower error than condition 3."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "caption": [
+     {
+      "t": "Table 2: Global coefficients and errors of each calibration condition (348 readings; errors in % O"
+     },
+     {
+      "t": "2",
+      "sub": true
+     },
+     {
+      "t": ")."
+     }
+    ],
+    "rows": [
+     {
+      "head": true,
+      "cells": [
+       [
+        {
+         "t": "Condition"
+        }
+       ],
+       [
+        {
+         "t": "A"
+        }
+       ],
+       [
+        {
+         "t": "B"
+        }
+       ],
+       [
+        {
+         "t": "RMSE"
+        }
+       ],
+       [
+        {
+         "t": "MAE"
+        }
+       ],
+       [
+        {
+         "t": "Max"
+        }
+       ],
+       [
+        {
+         "t": "R"
+        },
+        {
+         "t": "2",
+         "sup": true
+        }
+       ],
+       [
+        {
+         "t": "Unseen P"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "Theory (A = B = 1)"
+        }
+       ],
+       [
+        {
+         "t": "1.0000"
+        }
+       ],
+       [
+        {
+         "t": "1.0000"
+        }
+       ],
+       [
+        {
+         "t": "34.58"
+        }
+       ],
+       [
+        {
+         "t": "32.59"
+        }
+       ],
+       [
+        {
+         "t": "55.61"
+        }
+       ],
+       [
+        {
+         "t": "-1.5061"
+        }
+       ],
+       [
+        {
+         "t": "34.58"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "1. Optimize A (B = 1)"
+        }
+       ],
+       [
+        {
+         "t": "4.1996"
+        }
+       ],
+       [
+        {
+         "t": "1.0000"
+        }
+       ],
+       [
+        {
+         "t": "14.21"
+        }
+       ],
+       [
+        {
+         "t": "12.01"
+        }
+       ],
+       [
+        {
+         "t": "31.83"
+        }
+       ],
+       [
+        {
+         "t": "0.5767"
+        }
+       ],
+       [
+        {
+         "t": "14.74"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "2. Optimize B (A = 1)"
+        }
+       ],
+       [
+        {
+         "t": "1.0000"
+        }
+       ],
+       [
+        {
+         "t": "11.9127"
+        }
+       ],
+       [
+        {
+         "t": "2.90"
+        }
+       ],
+       [
+        {
+         "t": "2.20"
+        }
+       ],
+       [
+        {
+         "t": "8.56"
+        }
+       ],
+       [
+        {
+         "t": "0.9824"
+        }
+       ],
+       [
+        {
+         "t": "2.92"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "3. Optimize A and B"
+        }
+       ],
+       [
+        {
+         "t": "1.2393"
+        }
+       ],
+       [
+        {
+         "t": "11.0943"
+        }
+       ],
+       [
+        {
+         "t": "2.65"
+        }
+       ],
+       [
+        {
+         "t": "1.95"
+        }
+       ],
+       [
+        {
+         "t": "7.22"
+        }
+       ],
+       [
+        {
+         "t": "0.9853"
+        }
+       ],
+       [
+        {
+         "t": "2.65"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "4. Common factor K (A = B)"
+        }
+       ],
+       [
+        {
+         "t": "3.4820"
+        }
+       ],
+       [
+        {
+         "t": "3.4820"
+        }
+       ],
+       [
+        {
+         "t": "10.73"
+        }
+       ],
+       [
+        {
+         "t": "9.07"
+        }
+       ],
+       [
+        {
+         "t": "24.07"
+        }
+       ],
+       [
+        {
+         "t": "0.7586"
+        }
+       ],
+       [
+        {
+         "t": "11.13"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "Average of 1–4"
+        }
+       ],
+       [
+        {
+         "t": "2.4802"
+        }
+       ],
+       [
+        {
+         "t": "6.8723"
+        }
+       ],
+       [
+        {
+         "t": "6.38"
+        }
+       ],
+       [
+        {
+         "t": "5.26"
+        }
+       ],
+       [
+        {
+         "t": "17.15"
+        }
+       ],
+       [
+        {
+         "t": "0.9147"
+        }
+       ],
+       [
+        {
+         "t": "6.61"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "5. Linear fit on 1/D"
+        },
+        {
+         "t": "eff",
+         "sub": true
+        }
+       ],
+       [
+        {
+         "t": "1.2698"
+        }
+       ],
+       [
+        {
+         "t": "11.2207"
+        }
+       ],
+       [
+        {
+         "t": "2.69"
+        }
+       ],
+       [
+        {
+         "t": "1.98"
+        }
+       ],
+       [
+        {
+         "t": "7.75"
+        }
+       ],
+       [
+        {
+         "t": "0.9848"
+        }
+       ],
+       [
+        {
+         "t": "2.69"
+        }
+       ]
+      ]
+     }
+    ],
+    "narrow": false
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "Removing the pressure dependence of the bulk term (D"
+     },
+     {
+      "t": "b",
+      "sub": true
+     },
+     {
+      "t": " = D"
+     },
+     {
+      "t": "b1",
+      "sub": true
+     },
+     {
+      "t": " instead of D"
+     },
+     {
+      "t": "b1",
+      "sub": true
+     },
+     {
+      "t": "/P) raises the error of condition 3 to 15.7 %, and A and B can then no longer be separated, because both terms scale in the same way. Including all 378 readings, with the suspect ones, gives A = 1.310, B = 11.323 and an RMSE of 3.96 %."
+     }
+    ]
+   },
+   {
+    "type": "fig",
+    "file": "fig2_parity.png",
+    "w": 1452,
+    "h": 660,
+    "caption": [
+     {
+      "t": "Figure 2: Predicted against known concentration for the uncorrected theory and for condition 3. The dashed line marks perfect agreement."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "Fitting each concentration separately shows how A and B depend on the oxygen level (Table 3 and Figure 3). Between 30 % and 75 % the bulk coefficient is stable, between 10.9 and 11.7, while at 21 % it rises to 15.9. The flagged columns (60 %, 80 % and 85 %) also stand out."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "caption": [
+     {
+      "t": "Table 3: Coefficients fitted on each concentration separately (* = flagged readings)."
+     }
+    ],
+    "rows": [
+     {
+      "head": true,
+      "cells": [
+       [
+        {
+         "t": "O"
+        },
+        {
+         "t": "2",
+         "sub": true
+        },
+        {
+         "t": " %"
+        }
+       ],
+       [
+        {
+         "t": "Rows"
+        }
+       ],
+       [
+        {
+         "t": "A (fit 5)"
+        }
+       ],
+       [
+        {
+         "t": "B (fit 5)"
+        }
+       ],
+       [
+        {
+         "t": "RMSE"
+        }
+       ],
+       [
+        {
+         "t": "A (cond. 3)"
+        }
+       ],
+       [
+        {
+         "t": "B (cond. 3)"
+        }
+       ],
+       [
+        {
+         "t": "RMSE"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "21"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.402"
+        }
+       ],
+       [
+        {
+         "t": "15.947"
+        }
+       ],
+       [
+        {
+         "t": "1.35"
+        }
+       ],
+       [
+        {
+         "t": "1.007"
+        }
+       ],
+       [
+        {
+         "t": "17.092"
+        }
+       ],
+       [
+        {
+         "t": "0.97"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "30"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "0.759"
+        }
+       ],
+       [
+        {
+         "t": "10.904"
+        }
+       ],
+       [
+        {
+         "t": "0.49"
+        }
+       ],
+       [
+        {
+         "t": "0.734"
+        }
+       ],
+       [
+        {
+         "t": "10.982"
+        }
+       ],
+       [
+        {
+         "t": "0.48"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "35"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "0.912"
+        }
+       ],
+       [
+        {
+         "t": "10.862"
+        }
+       ],
+       [
+        {
+         "t": "0.25"
+        }
+       ],
+       [
+        {
+         "t": "0.909"
+        }
+       ],
+       [
+        {
+         "t": "10.871"
+        }
+       ],
+       [
+        {
+         "t": "0.25"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "40"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.060"
+        }
+       ],
+       [
+        {
+         "t": "11.488"
+        }
+       ],
+       [
+        {
+         "t": "0.45"
+        }
+       ],
+       [
+        {
+         "t": "1.087"
+        }
+       ],
+       [
+        {
+         "t": "11.407"
+        }
+       ],
+       [
+        {
+         "t": "0.43"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "45"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.026"
+        }
+       ],
+       [
+        {
+         "t": "11.345"
+        }
+       ],
+       [
+        {
+         "t": "0.35"
+        }
+       ],
+       [
+        {
+         "t": "1.049"
+        }
+       ],
+       [
+        {
+         "t": "11.271"
+        }
+       ],
+       [
+        {
+         "t": "0.33"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "50"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.126"
+        }
+       ],
+       [
+        {
+         "t": "11.556"
+        }
+       ],
+       [
+        {
+         "t": "0.35"
+        }
+       ],
+       [
+        {
+         "t": "1.149"
+        }
+       ],
+       [
+        {
+         "t": "11.482"
+        }
+       ],
+       [
+        {
+         "t": "0.33"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "55"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.159"
+        }
+       ],
+       [
+        {
+         "t": "11.468"
+        }
+       ],
+       [
+        {
+         "t": "0.29"
+        }
+       ],
+       [
+        {
+         "t": "1.177"
+        }
+       ],
+       [
+        {
+         "t": "11.415"
+        }
+       ],
+       [
+        {
+         "t": "0.27"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "60 *"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.669"
+        }
+       ],
+       [
+        {
+         "t": "14.915"
+        }
+       ],
+       [
+        {
+         "t": "1.10"
+        }
+       ],
+       [
+        {
+         "t": "1.658"
+        }
+       ],
+       [
+        {
+         "t": "14.946"
+        }
+       ],
+       [
+        {
+         "t": "1.10"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "65"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.153"
+        }
+       ],
+       [
+        {
+         "t": "11.743"
+        }
+       ],
+       [
+        {
+         "t": "0.46"
+        }
+       ],
+       [
+        {
+         "t": "1.202"
+        }
+       ],
+       [
+        {
+         "t": "11.594"
+        }
+       ],
+       [
+        {
+         "t": "0.36"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "70"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.257"
+        }
+       ],
+       [
+        {
+         "t": "11.166"
+        }
+       ],
+       [
+        {
+         "t": "0.39"
+        }
+       ],
+       [
+        {
+         "t": "1.290"
+        }
+       ],
+       [
+        {
+         "t": "11.068"
+        }
+       ],
+       [
+        {
+         "t": "0.35"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "75"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.371"
+        }
+       ],
+       [
+        {
+         "t": "11.416"
+        }
+       ],
+       [
+        {
+         "t": "0.84"
+        }
+       ],
+       [
+        {
+         "t": "1.474"
+        }
+       ],
+       [
+        {
+         "t": "11.104"
+        }
+       ],
+       [
+        {
+         "t": "0.66"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "80 *"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.983"
+        }
+       ],
+       [
+        {
+         "t": "9.488"
+        }
+       ],
+       [
+        {
+         "t": "2.94"
+        }
+       ],
+       [
+        {
+         "t": "1.575"
+        }
+       ],
+       [
+        {
+         "t": "10.762"
+        }
+       ],
+       [
+        {
+         "t": "2.44"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "85 *"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ],
+       [
+        {
+         "t": "1.686"
+        }
+       ],
+       [
+        {
+         "t": "8.504"
+        }
+       ],
+       [
+        {
+         "t": "2.37"
+        }
+       ],
+       [
+        {
+         "t": "1.953"
+        }
+       ],
+       [
+        {
+         "t": "7.782"
+        }
+       ],
+       [
+        {
+         "t": "2.01"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "95"
+        }
+       ],
+       [
+        {
+         "t": "24"
+        }
+       ],
+       [
+        {
+         "t": "1.695"
+        }
+       ],
+       [
+        {
+         "t": "9.848"
+        }
+       ],
+       [
+        {
+         "t": "0.39"
+        }
+       ],
+       [
+        {
+         "t": "1.812"
+        }
+       ],
+       [
+        {
+         "t": "9.554"
+        }
+       ],
+       [
+        {
+         "t": "0.32"
+        }
+       ]
+      ]
+     }
+    ],
+    "narrow": false
+   },
+   {
+    "type": "fig",
+    "file": "fig3_ab_levels.png",
+    "w": 1452,
+    "h": 594,
+    "caption": [
+     {
+      "t": "Figure 3: Coefficients A and B fitted on each concentration separately. Shaded bands mark the flagged 60 %, 80 % and 85 % readings."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "Figure 4 and Table 4 show where the error of condition 3 comes from. The 21 % readings are predicted too low and the 30–35 % readings too high. Together with the 80–85 % readings, these account for most of the squared error: 21 % contributes 27 %, 30–35 % contribute 28 % and 80–85 % contribute 33 % of the total. Fitting only the 40–75 % range reduces the RMSE to 1.12 % with A = 1.209 and B = 11.336 (Table 5)."
+     }
+    ]
+   },
+   {
+    "type": "fig",
+    "file": "fig4_bias.png",
+    "w": 1452,
+    "h": 572,
+    "caption": [
+     {
+      "t": "Figure 4: Mean prediction error at each concentration for condition 3."
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "caption": [
+     {
+      "t": "Table 4: Mean error and share of the squared error at each concentration (condition 3)."
+     }
+    ],
+    "rows": [
+     {
+      "head": true,
+      "cells": [
+       [
+        {
+         "t": "O"
+        },
+        {
+         "t": "2",
+         "sub": true
+        },
+        {
+         "t": " %"
+        }
+       ],
+       [
+        {
+         "t": "Mean error (% O"
+        },
+        {
+         "t": "2",
+         "sub": true
+        },
+        {
+         "t": ")"
+        }
+       ],
+       [
+        {
+         "t": "Share of squared error (%)"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "21"
+        }
+       ],
+       [
+        {
+         "t": "-4.70"
+        }
+       ],
+       [
+        {
+         "t": "27"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "30"
+        }
+       ],
+       [
+        {
+         "t": "+3.57"
+        }
+       ],
+       [
+        {
+         "t": "18"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "35"
+        }
+       ],
+       [
+        {
+         "t": "+2.79"
+        }
+       ],
+       [
+        {
+         "t": "10"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "40"
+        }
+       ],
+       [
+        {
+         "t": "+0.49"
+        }
+       ],
+       [
+        {
+         "t": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "45"
+        }
+       ],
+       [
+        {
+         "t": "+1.13"
+        }
+       ],
+       [
+        {
+         "t": "2"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "50"
+        }
+       ],
+       [
+        {
+         "t": "-0.12"
+        }
+       ],
+       [
+        {
+         "t": "0"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "55"
+        }
+       ],
+       [
+        {
+         "t": "-0.21"
+        }
+       ],
+       [
+        {
+         "t": "0"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "65"
+        }
+       ],
+       [
+        {
+         "t": "-0.84"
+        }
+       ],
+       [
+        {
+         "t": "1"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "70"
+        }
+       ],
+       [
+        {
+         "t": "-0.37"
+        }
+       ],
+       [
+        {
+         "t": "0"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "75"
+        }
+       ],
+       [
+        {
+         "t": "-1.88"
+        }
+       ],
+       [
+        {
+         "t": "5"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "80"
+        }
+       ],
+       [
+        {
+         "t": "-1.67"
+        }
+       ],
+       [
+        {
+         "t": "12"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "85"
+        }
+       ],
+       [
+        {
+         "t": "+1.41"
+        }
+       ],
+       [
+        {
+         "t": "21"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "95"
+        }
+       ],
+       [
+        {
+         "t": "-0.29"
+        }
+       ],
+       [
+        {
+         "t": "1"
+        }
+       ]
+      ]
+     }
+    ],
+    "narrow": true
+   },
+   {
+    "type": "table",
+    "caption": [
+     {
+      "t": "Table 5: Condition 3 fitted on subsets of the data."
+     }
+    ],
+    "rows": [
+     {
+      "head": true,
+      "cells": [
+       [
+        {
+         "t": "Readings used"
+        }
+       ],
+       [
+        {
+         "t": "Rows"
+        }
+       ],
+       [
+        {
+         "t": "A"
+        }
+       ],
+       [
+        {
+         "t": "B"
+        }
+       ],
+       [
+        {
+         "t": "RMSE (% O"
+        },
+        {
+         "t": "2",
+         "sub": true
+        },
+        {
+         "t": ")"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "All 348 readings"
+        }
+       ],
+       [
+        {
+         "t": "348"
+        }
+       ],
+       [
+        {
+         "t": "1.239"
+        }
+       ],
+       [
+        {
+         "t": "11.094"
+        }
+       ],
+       [
+        {
+         "t": "2.65"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "Without 80 % and 85 %"
+        }
+       ],
+       [
+        {
+         "t": "294"
+        }
+       ],
+       [
+        {
+         "t": "1.152"
+        }
+       ],
+       [
+        {
+         "t": "11.364"
+        }
+       ],
+       [
+        {
+         "t": "2.31"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "Without 21 %"
+        }
+       ],
+       [
+        {
+         "t": "321"
+        }
+       ],
+       [
+        {
+         "t": "1.241"
+        }
+       ],
+       [
+        {
+         "t": "10.998"
+        }
+       ],
+       [
+        {
+         "t": "2.35"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "Without 21 %, 80 % and 85 %"
+        }
+       ],
+       [
+        {
+         "t": "267"
+        }
+       ],
+       [
+        {
+         "t": "1.152"
+        }
+       ],
+       [
+        {
+         "t": "11.259"
+        }
+       ],
+       [
+        {
+         "t": "1.84"
+        }
+       ]
+      ]
+     },
+     {
+      "head": false,
+      "cells": [
+       [
+        {
+         "t": "40–75 % only"
+        }
+       ],
+       [
+        {
+         "t": "189"
+        }
+       ],
+       [
+        {
+         "t": "1.209"
+        }
+       ],
+       [
+        {
+         "t": "11.336"
+        }
+       ],
+       [
+        {
+         "t": "1.12"
+        }
+       ]
+      ]
+     }
+    ],
+    "narrow": false
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "Per-reading coefficients computed from condition 3 (Section 4.4) reproduce every known concentration exactly and lie between 0.93 and 1.54 for A and between 8.6 and 17.9 for B. With B fixed at 1, the per-reading A varies much more widely, which shows that a single free coefficient cannot absorb the variation at all pressures."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "6",
+    "text": "Discussion",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The results show that the physics-based model, with two correction coefficients, describes the sensor well over most of its range. The fitted coefficients are of order one for the Knudsen term and about eleven for the bulk term, and they generalize to pressures not used in the fit. The large gap between the uncorrected theory and the calibrated model confirms that the corrections are necessary, and the poorer results of conditions 1, 2 and 4 show that both mechanisms need their own coefficient."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "The concentration dependence of the coefficients is the main limitation. At 21 % the sensor behaves as if part of the driving force were missing: the measured current is lower than the logarithmic law predicts from the higher concentrations, so a single pair of coefficients predicts too low at 21 % and too high at 30–35 %. Possible causes are oxygen remaining behind the diffusion barrier when the pump does not reach the limiting-current plateau, a constant offset in the current measurement, or differences in the conditions under which each concentration was recorded. Further measurements would be needed to decide between them."
+     }
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "The steps in the 80 % and 85 % series and the low 60 % series are most likely transcription or recording errors, and they account for a large share of the remaining error. Correcting them against the original notebook is the most direct way to improve the calibration. Two modelling choices should also be confirmed: the molecular weight is used as 32, following the notebook, whereas the SI value is 0.032 kg mol"
+     },
+     {
+      "t": "−1",
+      "sup": true
+     },
+     {
+      "t": "; changing it scales the Knudsen coefficient A by about 31.6 but leaves condition 3's predictions unchanged. An additional empirical correction of the predicted concentration was tested and reduced the fitted error, but increased the error on concentrations left out of the fit, so it was not adopted."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "7",
+    "text": "Conclusion",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "This work developed and calibrated a physics-based inverse model that estimates oxygen concentration from the pressure and limiting current of a zirconia sensor. Introducing correction coefficients into the Bosanquet relation and optimizing them by Levenberg–Marquardt least squares reduced the prediction error from 34.6 % to 2.65 % O"
+     },
+     {
+      "t": "2",
+      "sub": true
+     },
+     {
+      "t": ", with A = 1.239 and B = 11.094, and the coefficients generalize to unseen pressures. Optimizing both coefficients together proved clearly better than fixing either one or using a common factor, and the linear fit on the effective diffusion coefficient gave nearly the same result. The analysis also identified where the model and the data fall short, namely the low-concentration behaviour and a few suspect measurement series, which gives a clear direction for improving the calibration."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "8",
+    "text": "Future Work",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The most immediate step is to re-check the 60 %, 80 % and 85 % series and to repeat the 21 % measurements, verifying the pumping voltage and the zero-current reading, since these readings dominate the remaining error. The calibration should then be validated on independent sensor units, such as PST-18 and PST-20, and on measurements at other temperatures, to test whether A and B are properties of the microhole design or of each individual sensor. Including the heater temperature of every reading in the model, and studying the effect of altitude and pressure history, would extend the model towards field conditions. Finally, the calibration and prediction steps could be embedded in the sensor electronics, so that the concentration is computed directly from the current and pressure in real time."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "9",
+    "text": "Appendix",
+    "numbered": true
+   },
+   {
+    "type": "p",
+    "cls": [
+     "first"
+    ],
+    "runs": [
+     {
+      "t": "The calibration was implemented as an offline web application (Python, Flask and NumPy, with no external libraries or internet connection required), which can be run directly or from a Jupyter notebook. Its main features are:"
+     }
+    ]
+   },
+   {
+    "type": "ul",
+    "refs": false,
+    "items": [
+     [
+      {
+       "t": "loading any Excel or CSV measurement file and choosing which columns hold the voltage, resistance, pressure, concentration and optional temperature, with units and row filters;"
+      }
+     ],
+     [
+      {
+       "t": "fitting all calibration conditions, with a detail page for each that lists every reading, the per-concentration errors and the optimizer steps;"
+      }
+     ],
+     [
+      {
+       "t": "entering custom A and B values and evaluating them on the uploaded data;"
+      }
+     ],
+     [
+      {
+       "t": "computing per-reading coefficients and exporting the original file with the new columns added, as Excel or CSV;"
+      }
+     ],
+     [
+      {
+       "t": "interactive charts with any columns on the axes, and pages for comparing sensors and for analysing how A and B change with concentration."
+      }
+     ]
+    ]
+   },
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "The source code, the measurement workbook and the scripts that produced the tables and figures of this report are available for review and reproducibility in the project folder ("
+     },
+     {
+      "t": "app.py",
+      "code": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "upload_model.py",
+      "code": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "report/",
+      "code": true
+     },
+     {
+      "t": ")."
+     }
+    ]
+   },
+   {
+    "type": "h1",
+    "num": "",
+    "text": "References",
+    "numbered": false
+   },
+   {
+    "type": "ol",
+    "refs": true,
+    "items": [
+     [
+      {
+       "t": "H. Dietz. Gas-diffusion-controlled solid-electrolyte oxygen sensors. "
+      },
+      {
+       "t": "Solid State Ionics",
+       "i": true
+      },
+      {
+       "t": ", vol. 6, no. 2, pp. 175–183, 1982."
+      }
+     ],
+     [
+      {
+       "t": "T. Usui, A. Asada, M. Nakazawa, and H. Osanai. Gas polarographic oxygen sensor using an oxygen/zirconia electrolyte. "
+      },
+      {
+       "t": "Journal of the Electrochemical Society",
+       "i": true
+      },
+      {
+       "t": ", vol. 136, no. 2, pp. 534–542, 1989."
+      }
+     ],
+     [
+      {
+       "t": "W. G. Pollard and R. D. Present. On gaseous self-diffusion in long capillary tubes. "
+      },
+      {
+       "t": "Physical Review",
+       "i": true
+      },
+      {
+       "t": ", vol. 73, no. 7, pp. 762–774, 1948. doi:"
+      },
+      {
+       "t": "10.1103/PhysRev.73.762",
+       "link": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [
+      {
+       "t": "E. N. Fuller, P. D. Schettler, and J. C. Giddings. A new method for prediction of binary gas-phase diffusion coefficients. "
+      },
+      {
+       "t": "Industrial & Engineering Chemistry",
+       "i": true
+      },
+      {
+       "t": ", vol. 58, no. 5, pp. 18–27, 1966. doi:"
+      },
+      {
+       "t": "10.1021/ie50677a007",
+       "link": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [
+      {
+       "t": "K. Levenberg. A method for the solution of certain non-linear problems in least squares. "
+      },
+      {
+       "t": "Quarterly of Applied Mathematics",
+       "i": true
+      },
+      {
+       "t": ", vol. 2, no. 2, pp. 164–168, 1944. doi:"
+      },
+      {
+       "t": "10.1090/qam/10666",
+       "link": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [
+      {
+       "t": "D. W. Marquardt. An algorithm for least-squares estimation of nonlinear parameters. "
+      },
+      {
+       "t": "Journal of the Society for Industrial and Applied Mathematics",
+       "i": true
+      },
+      {
+       "t": ", vol. 11, no. 2, pp. 431–441, 1963. doi:"
+      },
+      {
+       "t": "10.1137/0111030",
+       "link": true
+      },
+      {
+       "t": "."
+      }
+     ]
+    ]
+   }
+  ]
+ }
+]

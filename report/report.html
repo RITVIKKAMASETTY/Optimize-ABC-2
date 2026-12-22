@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Physics-Based Estimation of Oxygen Concentration from a Zirconia Sensor Using Optimized Diffusion Coefficients</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #888; }
+body { font-family: "STIX Two Text", "Times New Roman", serif; font-size: 11.2pt; line-height: 1.42; color: #000; }
+math { font-family: "STIX Two Math", "STIX Two Text", serif; font-size: 1.04em; }
+#src { display: none; }
+.page { width: 210mm; height: 297mm; background: #fff; position: relative; overflow: hidden; margin: 0 auto 6mm; page-break-after: always; break-after: page; }
+.page .content { position: absolute; left: 30mm; right: 30mm; top: 32mm; bottom: 30mm; }
+.page .folio { position: absolute; bottom: 17mm; left: 0; right: 0; text-align: center; font-size: 10.5pt; }
+@media print { html, body { background: #fff; } .page { margin: 0; } .page:last-child { page-break-after: auto; break-after: auto; } }
+p { margin: 0; text-align: justify; hyphens: auto; text-indent: 1.5em; }
+p.first, p.cont { text-indent: 0; }
+h1 { font-size: 15.5pt; margin: 8mm 0 4mm; font-weight: 700; }
+h1.un { margin-top: 0; }
+h1 .n, h2 .n { display: inline-block; min-width: 1.6em; }
+h2 { font-size: 12.2pt; margin: 6mm 0 2.5mm; font-weight: 700; }
+h3 { font-size: 11.2pt; margin: 4mm 0 2mm; }
+ul, ol { margin: 2.5mm 0 2.5mm; padding-left: 1.6em; }
+li { margin: 1.2mm 0; text-align: justify; }
+.eq { display: flex; align-items: center; margin: 3mm 0; }
+.eq math { flex: 1; }
+.eqn { width: 3em; text-align: right; }
+figure { margin: 4mm 0; text-align: center; }
+figure img { display: block; margin: 0 auto; }
+figcaption { font-size: 10.8pt; margin-top: 2mm; }
+.tbl { margin: 4mm 0; }
+.tbl .cap { text-align: center; font-size: 10.8pt; margin-bottom: 1.5mm; }
+.tbl table { margin: 0 auto; border-collapse: collapse; font-size: 10pt; border-top: 1.4px solid #000; border-bottom: 1.4px solid #000; }
+.tbl th { border-bottom: 0.8px solid #000; font-weight: 700; padding: 1.2mm 2.6mm; text-align: center; }
+.tbl td { padding: 0.55mm 2.6mm; text-align: center; }
+.tbl td:first-child, .tbl th:first-child { text-align: left; }
+.tbl.narrow table { min-width: 60%; }
+code { font-family: Menlo, monospace; font-size: 9.5pt; }
+a { color: #2aa1d9; text-decoration: none; }
+.refs li { margin-bottom: 3mm; }
+.sig { margin-top: 24mm; line-height: 1.5; }
+/* title page */
+.title-page { text-align: center; }
+.title-page .t-small { font-weight: 700; font-size: 12.5pt; margin-top: 20mm; }
+.title-page .t-big { font-weight: 700; font-size: 19pt; line-height: 1.3; margin: 8mm 0 14mm; }
+.title-page .t-at { font-weight: 700; font-size: 12.5pt; margin-bottom: 9mm; }
+.title-page .t-lab { font-size: 11pt; line-height: 1.55; margin-bottom: 22mm; }
+.title-page .t-sub { font-weight: 700; font-size: 11pt; margin-bottom: 4mm; }
+.title-page .t-name { font-weight: 700; font-size: 14pt; margin-bottom: 1.5mm; }
+.title-page .t-inst { font-size: 10.5pt; line-height: 1.5; margin-bottom: 20mm; }
+.title-page .t-guide { font-weight: 700; font-size: 13pt; }
+/* contents */
+.tocl { display: flex; align-items: baseline; margin: 0; }
+.tocl.l1 { font-weight: 700; margin-top: 5mm; color: #1a1aa6; }
+.tocl.l2 { padding-left: 1.6em; color: #1a1aa6; margin-top: 1mm; }
+.tocl .num { min-width: 1.6em; } .tocl.l2 .num { min-width: 2.2em; }
+.tocl .dots { flex: 1; border-bottom: 1.6px dotted #666; margin: 0 2mm 1.2mm; }
+.tocl.l1 .dots { border: 0; }
+.tocl .pg { color: #000; min-width: 1.2em; text-align: right; }
+</style></head><body>
+<div id="src">
+<div class="page-src title-page">
+  <div class="t-small">Internship Report on</div>
+  <div class="t-big">Physics-Based Estimation of Oxygen Concentration from a Zirconia Sensor Using Optimized Diffusion Coefficients</div>
+  <div class="t-at">AT</div>
+  <div class="t-lab"><b>Defence Bio-Engineering &amp; Electro Medical Laboratory (DEBEL)</b><br><b>Defence Research and Development Organisation (DRDO)</b><br>C.V. Raman Nagar, Bangalore - 560093</div>
+  <div class="t-sub">Submitted by</div>
+  <div class="t-name">Ritvik K</div>
+  <div class="t-inst">B.E., Artificial Intelligence and Machine Learning<br>Dayananda Sagar College of Engineering, Bengaluru</div>
+  <div class="t-sub">Under the Guidance of</div>
+  <div class="t-guide">Amrit Roy, Scientist ‘E’</div>
+</div>
+<div class="page-src">
+  <h1 class="un">Declaration</h1>
+  <p class="first">I, <b>Ritvik K</b>, hereby declare that the work presented in this report titled <i>"Physics-Based Estimation of Oxygen Concentration from a Zirconia Sensor Using Optimized Diffusion Coefficients"</i> is my original work carried out during my <b>internship</b> at the <b>Defence Bio-Engineering &amp; Electro Medical Laboratory (DEBEL)</b>, a constituent laboratory of the <b>Defence Research and Development Organisation (DRDO)</b>, Ministry of Defence, Government of India.</p>
+  <p class="">I further declare that this work has not been submitted to any other institution or university for the award of any degree, diploma, or certificate. All information from other sources has been duly acknowledged, and the software developed in this project is available for review and reproducibility.</p>
+  <div class="sig"><b>Ritvik K</b><br><b>Signature</b></div>
+</div>
+<div class="page-src">
+  <h1 class="un">Acknowledgement</h1>
+  <p class="first">I, <b>Ritvik K</b>, would like to express my sincere gratitude to the following individuals and institutions for their invaluable support and guidance during my internship at the <b>Defence Bio-Engineering &amp; Electro Medical Laboratory (DEBEL)</b>, a constituent laboratory of the <b>Defence Research and Development Organisation (DRDO)</b>, Ministry of Defence, Government of India.</p>
+  <p class="">I extend my heartfelt thanks to <b>Dr. R. Indushekar</b>, Director, DEBEL, for providing me with the opportunity to intern at this prestigious laboratory.</p>
+  <p class="">I am grateful to <b>Dr. A. Aparna G. Sastry</b>, Scientist ‘F’, Group Head (HRD), for the constant support and assistance throughout my internship, which greatly facilitated a smooth learning experience.</p>
+  <p class="">My deepest appreciation goes to my mentor, <b>Mr. Amrit Roy</b>, Scientist ‘E’, DEBEL, for the guidance, insightful suggestions and continuous encouragement throughout this project. The expertise and timely feedback I received were instrumental in shaping the direction and successful completion of this project, from the sensor physics to the choice of constants and the interpretation of the measurements.</p>
+  <p class="">I also wish to acknowledge <b>Dayananda Sagar College of Engineering, Bengaluru</b>, and the Department of Artificial Intelligence and Machine Learning for providing me with the opportunity to pursue this internship. The emphasis on practical, hands-on learning significantly contributed to my professional growth during this period.</p>
+</div>
+<div class="page-src">
+  <h1 class="un">Abstract</h1>
+  <p class="first">This report documents the work performed during my internship on the estimation of oxygen concentration from a zirconia limiting-current oxygen sensor. The sensor current is described by a diffusion model in which oxygen reaches the electrode through a microhole by a combination of Knudsen and bulk (molecular) diffusion. Because the ideal theory does not reproduce the measured currents, two correction coefficients, A for the Knudsen term and B for the bulk term, were introduced into the Bosanquet relation and estimated from experimental data. Measurements at 27 pressures between 56.89 and 595 mbar and 14 oxygen concentrations between 21 % and 95 % were used. Five fitting strategies were compared: optimizing A alone, B alone, A and B together, a single common factor, and a linear least-squares fit on the effective diffusion coefficient. Optimizing A and B together gave the lowest error, A = 1.239 and B = 11.094, with a root-mean-square error of 2.65 % O<sub>2</sub> on 348 readings, against 34.6 % for the uncorrected theory. The remaining error is concentrated at 21 % and at the 80–85 % readings. An offline web application was also developed to load any measurement file, run all fits, compute per-reading coefficients and export the results.</p>
+</div>
+<div class="page-src"><h1 class="un">Contents</h1><div id="toc"></div></div>
+<div class="page-src flow">
+<h1 id="s1" class="newpage-soft"><span class="n">1</span>Introduction</h1>
+<p class="first">Oxygen sensing is essential in combustion control, industrial process monitoring and life-support systems, where the oxygen content of a gas must be known quickly and reliably over a wide range of pressures. Zirconia-based limiting-current sensors are attractive for this purpose: an oxygen-ion-conducting zirconia electrolyte pumps oxygen away from the electrode, and a small diffusion barrier, here a microhole, limits the rate at which oxygen can reach it. The resulting limiting current depends on the oxygen concentration, the pressure and the temperature, so the concentration can be recovered from a current measurement.</p>
+<p class="">The physics of this barrier is well known in outline. Depending on the pressure and the hole size, oxygen moves either by Knudsen diffusion, where molecules collide mostly with the walls, or by bulk (molecular) diffusion, where they collide mostly with each other, and in practice by a mixture of both. In a real sensor, however, fabrication tolerances, the electrode and the operating conditions mean that the ideal equations do not reproduce the measured currents exactly.</p>
+<p class="">The objective of this internship was therefore to build a physics-based inverse model that predicts the oxygen concentration from the measured pressure and current, and to calibrate it on experimental data. Two correction coefficients, A for the Knudsen term and B for the bulk term, were introduced into the diffusion relation and estimated by optimization, so that the model keeps its physical structure rather than being replaced by a generic regression. The work covers the formulation of the model, the comparison of several fitting strategies, the analysis of where the remaining error comes from, and an offline software tool that makes the calibration repeatable on new measurement files.</p>
+
+<h1 id="s2" class="newpage-soft"><span class="n">2</span>Related Work</h1>
+<p class="first">Gas-diffusion-limited solid-electrolyte oxygen sensors were analysed by Dietz [1], who related the limiting current to the diffusion regime of the barrier and showed how the geometry of the diffusion path determines the sensor response. Usui et al. [2] described limiting-current zirconia sensors for high oxygen concentrations and the logarithmic dependence of the limiting current on concentration, −ln(1 − C/100), that also underlies the model used in this work.</p>
+<p class="">For diffusion through narrow pores in the transition between the Knudsen and molecular regimes, the effective diffusion coefficient is commonly approximated by the Bosanquet relation, in which the resistances of the two mechanisms add, 1/D<sub>eff</sub> = 1/D<sub>k</sub> + 1/D<sub>b</sub> [3]. The temperature dependence of bulk diffusion coefficients, of the form T<sup>α</sup>, is well established from kinetic theory and empirical correlations [4].</p>
+<p class="">Estimating physical coefficients from measurements is a non-linear least-squares problem. The Levenberg–Marquardt method [5, 6], which blends Gauss–Newton steps with gradient descent, is the standard choice for such problems and was used here. Together, these works provide the physical model and the numerical method on which the calibration in this report is built.</p>
+
+<h1 id="s3" class="newpage-soft"><span class="n">3</span>Dataset</h1>
+<h2 id="s3_1"><span class="n">3.1</span>Overview</h2>
+<p class="first">The calibration data consist of limiting-current measurements of the zirconia sensor at 27 pressures between 56.89 and 595 mbar for 14 oxygen concentrations: 21, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85 and 95 %. This gives 378 readings, with currents between 8.1 and 238.6 µA. Figure 1 shows the measured current for every concentration.</p>
+<h2 id="s3_2"><span class="n">3.2</span>Data Collection</h2>
+<p class="first">The sensor was operated at 823 K (550 °C). At each oxygen concentration the pressure was varied in steps and the limiting current was recorded. The readings were recorded by hand in the laboratory notebook and transcribed into an Excel workbook, with one column per concentration and one row per pressure. Separately, coefficients obtained on two sensor units, PST-18 and PST-20, were collected for comparison.</p>
+<figure><img src="fig1_current.svg" style="width:100%"><figcaption>Figure 1: Measured sensor current against pressure for each oxygen concentration. The 60 % series (faded) lies below the 55 % series at every pressure.</figcaption></figure>
+<h2 id="s3_3"><span class="n">3.3</span>Format and Labels</h2>
+<p class="first">Each reading has three values used by the model: the pressure P (mbar), the sensor current I (µA) and the known oxygen concentration C (%), which acts as the label to be reproduced. In the software tool developed for this work (Section 9), a reading can also be given as a voltage across a resistor, I = V/R, together with additional columns such as heater temperature or altitude, and any column can be used to filter the rows, for example to keep only readings with a heater temperature above 495 °C.</p>
+<h2 id="s3_4"><span class="n">3.4</span>Data Quality</h2>
+<p class="first">Three groups of readings were found to be inconsistent with the rest of the data and with the physics of the sensor:</p>
+<ul><li>the entire <b>60 %</b> column has lower currents than the 55 % column at every pressure, and behaves like a concentration of about 49 %;</li><li>the first three <b>95 %</b> readings (56.89, 62.65 and 65.71 mbar) are far below the rest of that column;</li><li>the <b>80 %</b> and <b>85 %</b> columns show sudden steps in current (for example 99.6 to 129.8 µA at 85 % between 128.5 and 144.2 mbar), which are not explained by the change in pressure.</li></ul>
+<p class="">The 60 % column and the first three 95 % readings (30 readings) were excluded, leaving <b>348</b> readings for calibration. The 80 % and 85 % columns were kept, but flagged for checking against the original notebook.</p>
+<h2 id="s3_5"><span class="n">3.5</span>Relevance to the Study</h2>
+<p class="first">The dataset covers a wide range of pressures, which is what allows the Knudsen and bulk contributions to be separated: at low pressure the Knudsen term dominates the diffusion resistance, and at high pressure the bulk term does. The wide range of concentrations, from air (21 %) to nearly pure oxygen, makes it possible to test whether a single pair of coefficients describes the sensor over its whole operating range.</p>
+
+<h1 id="s4" class="newpage-soft"><span class="n">4</span>Methodology</h1>
+<p class="first">This section describes the physical model, the correction coefficients, the optimization procedures and the evaluation metrics.</p>
+<h2 id="s4_1"><span class="n">4.1</span>Physical Model</h2>
+<p class="first">The limiting current of the sensor is related to the effective diffusion coefficient of the microhole by</p>
+<div class="eq"><math display="block"><mrow><mi>I</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>4</mn><mi>F</mi><mi>S</mi><mi>P</mi><msub><mi>D</mi><mi>eff</mi></msub></mrow><mrow><mi>R</mi><mi>T</mi><mi>L</mi></mrow></mfrac><mrow><mi>ln</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>C</mi><mn>100</mn></mfrac><mo>)</mo></mrow></mrow></mrow></math><span class="eqn">(1)</span></div>
+<p class="cont">where S = π a<sup>2</sup> is the cross-sectional area of the microhole and L its length. The Knudsen and bulk diffusion coefficients are</p>
+<div class="eq"><math display="block"><mrow><msub><mi>D</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>a</mi></mrow><mn>3</mn></mfrac><msqrt><mfrac><mrow><mn>8</mn><mi>R</mi><mi>T</mi></mrow><mrow><mi>π</mi><mi>M</mi></mrow></mfrac></msqrt></mrow></math><span class="eqn">(2)</span></div>
+<div class="eq"><math display="block"><mrow><msub><mi>D</mi><mn>b1</mn></msub><mo>=</mo><msub><mi>D</mi><mn>0</mn></msub><msup><mrow><mo>(</mo><mfrac><mi>T</mi><mn>273</mn></mfrac><mo>)</mo></mrow><mi>α</mi></msup><mo>,&nbsp;&nbsp;&nbsp;&nbsp;</mo><msub><mi>D</mi><mi>b</mi></msub><mo>=</mo><mfrac><msub><mi>D</mi><mn>b1</mn></msub><mi>P</mi></mfrac></mrow></math><span class="eqn">(3)</span></div>
+<p class="cont">with P in bar in the bulk term, so that the bulk diffusion coefficient falls in inverse proportion to pressure. The constants used are listed in Table 1. With these values, 1/D<sub>k</sub> = 5142.74 and 1/D<sub>b</sub> = 8415 × 10<sup>−3</sup> · P (P in mbar), and the prefactor 4FS/(RTL) is 7911.1 when I is in µA and P in mbar.</p>
+<div class="tbl narrow"><div class="cap">Table 1: Sensor and model constants.</div><table><thead><tr><th>Symbol</th><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>T</td><td>Operating temperature</td><td>823 K (550 °C)</td></tr><tr><td>R</td><td>Gas constant</td><td>8.3135 J mol<sup>−1</sup> K<sup>−1</sup></td></tr><tr><td>F</td><td>Faraday constant</td><td>96485 C mol<sup>−1</sup></td></tr><tr><td>a</td><td>Microhole radius</td><td>12.5 × 10<sup>−6</sup> m</td></tr><tr><td>S</td><td>Microhole area, π a<sup>2</sup></td><td>4.9087 × 10<sup>−10</sup> m<sup>2</sup></td></tr><tr><td>L</td><td>Microhole length</td><td>350 × 10<sup>−6</sup> m</td></tr><tr><td>M</td><td>Oxygen molecular weight</td><td>32</td></tr><tr><td>D<sub>0</sub></td><td>Reference diffusion coefficient</td><td>1.98 × 10<sup>−5</sup></td></tr><tr><td>α</td><td>Temperature exponent</td><td>1.624</td></tr><tr><td>P</td><td>Pressure</td><td>input (mbar)</td></tr><tr><td>I</td><td>Sensor current</td><td>input (µA)</td></tr><tr><td>C</td><td>Oxygen concentration</td><td>input (%)</td></tr></tbody></table></div>
+<h2 id="s4_2"><span class="n">4.2</span>Modified Bosanquet Relation</h2>
+<p class="first">The two diffusion mechanisms are combined in series. In the ideal Bosanquet relation, 1/D<sub>eff</sub> = 1/D<sub>k</sub> + 1/D<sub>b</sub>. To account for the non-ideal behaviour of the real sensor, two correction coefficients are introduced:</p>
+<div class="eq"><math display="block"><mrow><mfrac><mn>1</mn><msub><mi>D</mi><mi>eff</mi></msub></mfrac><mo>=</mo><mfrac><mi>A</mi><msub><mi>D</mi><mi>k</mi></msub></mfrac><mo>+</mo><mfrac><mi>B</mi><msub><mi>D</mi><mi>b</mi></msub></mfrac></mrow></math><span class="eqn">(4)</span></div>
+<p class="cont">A = B = 1 recovers the ideal theory. Substituting (4) into (1) and solving for C gives the inverse model used for prediction:</p>
+<div class="eq"><math display="block"><mrow><mi>C</mi><mo>=</mo><mn>100</mn><mrow><mo>[</mo><mn>1</mn><mo>−</mo><mi>exp</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mrow><mi>I</mi><mi>R</mi><mi>T</mi><mi>L</mi></mrow><mrow><mn>4</mn><mi>F</mi><mi>S</mi><mi>P</mi></mrow></mfrac><mrow><mo>(</mo><mfrac><mi>A</mi><msub><mi>D</mi><mi>k</mi></msub></mfrac><mo>+</mo><mfrac><mi>B</mi><msub><mi>D</mi><mi>b</mi></msub></mfrac><mo>)</mo></mrow><mo>)</mo></mrow><mo>]</mo></mrow></mrow></math><span class="eqn">(5)</span></div>
+<p class="cont">Only the pressure and current are needed at prediction time; the temperature and geometry are fixed by the sensor.</p>
+<h2 id="s4_3"><span class="n">4.3</span>Optimization of A and B</h2>
+<p class="first">For every calibration reading the model predicts a concentration, and the coefficients are chosen to minimize the sum of squared concentration errors:</p>
+<div class="eq"><math display="block"><mrow><mi>Loss</mi><mrow><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo></mrow><mo>=</mo><mrow><munder><mo>∑</mo><mi>i</mi></munder></mrow><msup><mrow><mo>(</mo><msub><mi>C</mi><mrow><mi>pred</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>known</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math><span class="eqn">(6)</span></div>
+<p class="cont">The minimization uses the Levenberg–Marquardt method [5, 6]. At each iteration the step Δ in the parameters solves</p>
+<div class="eq"><math display="block"><mrow><mrow><mo>(</mo><msup><mi>J</mi><mi>T</mi></msup><mi>J</mi><mo>+</mo><mi>λ</mi><mo>·</mo><mi>diag</mi><mrow><mo>(</mo><msup><mi>J</mi><mi>T</mi></msup><mi>J</mi><mo>)</mo></mrow><mo>)</mo></mrow><mi>Δ</mi><mo>=</mo><mo>−</mo><msup><mi>J</mi><mi>T</mi></msup><mi>r</mi></mrow></math><span class="eqn">(7)</span></div>
+<p class="cont">where r is the vector of concentration errors and J its Jacobian. λ is reduced after a successful step and increased after a failed one. The search runs on log A and log B, which keeps both coefficients positive. It is started from two points, the ideal theory (A = B = 1) and a closed-form linear least-squares estimate, and the better result is kept. Five calibration conditions were compared:</p>
+<ul><li><b>Condition 1</b>: A optimized with B fixed at 1;</li><li><b>Condition 2</b>: B optimized with A fixed at 1;</li><li><b>Condition 3</b>: A and B optimized together;</li><li><b>Condition 4</b>: a single factor K = A = B, that is K/D<sub>eff</sub> = 1/D<sub>k</sub> + 1/D<sub>b</sub>;</li><li><b>Condition 5</b>: the linear least-squares fit used in the laboratory notebook, described below.</li></ul>
+<p class="cont">The average of the coefficients from conditions 1 to 4 was also evaluated. Condition 5 rearranges (1) and (4) into a relation that is linear in A and B:</p>
+<div class="eq"><math display="block"><mrow><mi>y</mi><mo>=</mo><mi>A</mi><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mi>B</mi><msub><mi>x</mi><mn>2</mn></msub><mo>,&nbsp;&nbsp;&nbsp;</mo><mi>y</mi><mo>=</mo><mfrac><mn>1</mn><msub><mi>D</mi><mi>eff</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mo>−</mo><mn>4</mn><mi>F</mi><mi>S</mi><mi>P</mi><mrow><mi>ln</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>C</mi><mn>100</mn></mfrac><mo>)</mo></mrow></mrow></mrow><mrow><mi>I</mi><mi>R</mi><mi>T</mi><mi>L</mi></mrow></mfrac><mo>,&nbsp;&nbsp;&nbsp;</mo><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>D</mi><mi>k</mi></msub></mfrac><mo>,&nbsp;&nbsp;</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>D</mi><mi>b</mi></msub></mfrac></mrow></math><span class="eqn">(8)</span></div>
+<p class="cont">and solves it by ordinary least squares in one step. It minimizes the error in 1/D<sub>eff</sub> rather than in concentration, so its coefficients differ slightly from those of condition 3.</p>
+<h2 id="s4_4"><span class="n">4.4</span>Per-Reading Coefficients</h2>
+<p class="first">For analysis, a coefficient can also be computed for every individual reading so that the reading's known concentration is reproduced exactly. Writing the exponent of (5) as A·p + B·q, with</p>
+<div class="eq"><math display="block"><mrow><mrow><mi>X</mi><mo>=</mo><mo>−</mo><mrow><mi>ln</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>C</mi><mn>100</mn></mfrac><mo>)</mo></mrow></mrow></mrow><mo>,&nbsp;&nbsp;&nbsp;</mo><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mi>I</mi><mi>R</mi><mi>T</mi><mi>L</mi></mrow><mrow><mn>4</mn><mi>F</mi><mi>S</mi><mi>P</mi></mrow></mfrac></mrow><mo>,&nbsp;&nbsp;&nbsp;</mo><mi>p</mi><mo>=</mo><mfrac><mi>K</mi><msub><mi>D</mi><mi>k</mi></msub></mfrac><mo>,&nbsp;&nbsp;&nbsp;</mo><mi>q</mi><mo>=</mo><mfrac><mi>K</mi><msub><mi>D</mi><mi>b</mi></msub></mfrac></mrow></math><span class="eqn">(9)</span></div>
+<p class="cont">each reading gives one equation, A·p + B·q = X. When one coefficient is fixed it can be solved directly: A = (X − q)/p with B = 1, B = (X − p)/q with A = 1, and K = X/(p + q) when A = B. When both are free, the reading's coefficients are taken as the values closest, in relative terms, to the global A and B that satisfy the equation. With a = A<sub>row</sub>/A, b = B<sub>row</sub>/B, w<sub>1</sub> = A·p and w<sub>2</sub> = B·q:</p>
+<div class="eq"><math display="block"><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msub><mi>w</mi><mn>1</mn></msub><mi>r</mi></mrow><mrow><msup><msub><mi>w</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>w</mi><mn>2</mn></msub><mn>2</mn></msup></mrow></mfrac><mo>,&nbsp;&nbsp;&nbsp;</mo><mi>b</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msub><mi>w</mi><mn>2</mn></msub><mi>r</mi></mrow><mrow><msup><msub><mi>w</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>w</mi><mn>2</mn></msub><mn>2</mn></msup></mrow></mfrac><mo>,&nbsp;&nbsp;&nbsp;</mo><mi>r</mi><mo>=</mo><mi>X</mi><mo>−</mo><mrow><mo>(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow></math><span class="eqn">(10)</span></div>
+<p class="cont">Readings dominated by Knudsen diffusion (low pressure) mainly adjust A, and readings dominated by bulk diffusion (high pressure) mainly adjust B. These per-reading values use the known concentration and are therefore a diagnostic, not a prediction method.</p>
+<h2 id="s4_5"><span class="n">4.5</span>Evaluation Metrics</h2>
+<p class="first">The fits were evaluated with the root-mean-square error, the mean absolute error and the coefficient of determination of the predicted concentration:</p>
+<div class="eq"><math display="block"><mrow><mi>RMSE</mi><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msup><mrow><mo>(</mo><msub><mi>C</mi><mrow><mi>pred</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>known</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math><span class="eqn">(11)</span></div>
+<div class="eq"><math display="block"><mrow><mi>MAE</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mo>|</mo><msub><mi>C</mi><mrow><mi>pred</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>known</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>|</mo></mrow></mrow></math><span class="eqn">(12)</span></div>
+<div class="eq"><math display="block"><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo>(</mo><msub><mi>C</mi><mrow><mi>pred</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>C</mi><mrow><mi>known</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo>(</mo><msub><mi>C</mi><mrow><mi>known</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>−</mo><mover><mi>C</mi><mo>‾</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math><span class="eqn">(13)</span></div>
+<p class="cont">To check that the coefficients generalize, a leave-one-pressure-out test was also run: the model is refitted without one pressure level and then used to predict the readings at that pressure, for every pressure in turn.</p>
+
+<h1 id="s5" class="newpage-soft"><span class="n">5</span>Results</h1>
+<p class="first">Table 2 summarizes the coefficients and errors of all conditions on the 348 calibration readings. Optimizing A and B together (condition 3) gives the lowest error, <b>A = 1.239</b> and <b>B = 11.094</b>, with an RMSE of <b>2.65 % O<sub>2</sub></b> and R<sup>2</sup> = 0.9853. The linear fit of condition 5 is very close (A = 1.270, B = 11.221, RMSE 2.69 %). The uncorrected theory has an RMSE of 34.6 %, which confirms that correction coefficients are required. The errors on unseen pressures are almost identical to the fitted errors, so the coefficients are not over-fitted to particular pressures. A search over about 42,000 pairs of A and B confirmed that no other pair gives a lower error than condition 3.</p>
+<div class="tbl "><div class="cap">Table 2: Global coefficients and errors of each calibration condition (348 readings; errors in % O<sub>2</sub>).</div><table><thead><tr><th>Condition</th><th>A</th><th>B</th><th>RMSE</th><th>MAE</th><th>Max</th><th>R<sup>2</sup></th><th>Unseen P</th></tr></thead><tbody><tr><td>Theory (A = B = 1)</td><td>1.0000</td><td>1.0000</td><td>34.58</td><td>32.59</td><td>55.61</td><td>-1.5061</td><td>34.58</td></tr><tr><td>1. Optimize A (B = 1)</td><td>4.1996</td><td>1.0000</td><td>14.21</td><td>12.01</td><td>31.83</td><td>0.5767</td><td>14.74</td></tr><tr><td>2. Optimize B (A = 1)</td><td>1.0000</td><td>11.9127</td><td>2.90</td><td>2.20</td><td>8.56</td><td>0.9824</td><td>2.92</td></tr><tr><td>3. Optimize A and B</td><td>1.2393</td><td>11.0943</td><td>2.65</td><td>1.95</td><td>7.22</td><td>0.9853</td><td>2.65</td></tr><tr><td>4. Common factor K (A = B)</td><td>3.4820</td><td>3.4820</td><td>10.73</td><td>9.07</td><td>24.07</td><td>0.7586</td><td>11.13</td></tr><tr><td>Average of 1–4</td><td>2.4802</td><td>6.8723</td><td>6.38</td><td>5.26</td><td>17.15</td><td>0.9147</td><td>6.61</td></tr><tr><td>5. Linear fit on 1/D<sub>eff</sub></td><td>1.2698</td><td>11.2207</td><td>2.69</td><td>1.98</td><td>7.75</td><td>0.9848</td><td>2.69</td></tr></tbody></table></div>
+<p class="">Removing the pressure dependence of the bulk term (D<sub>b</sub> = D<sub>b1</sub> instead of D<sub>b1</sub>/P) raises the error of condition 3 to 15.7 %, and A and B can then no longer be separated, because both terms scale in the same way. Including all 378 readings, with the suspect ones, gives A = 1.310, B = 11.323 and an RMSE of 3.96 %.</p>
+<figure><img src="fig2_parity.svg" style="width:100%"><figcaption>Figure 2: Predicted against known concentration for the uncorrected theory and for condition 3. The dashed line marks perfect agreement.</figcaption></figure>
+<p class="">Fitting each concentration separately shows how A and B depend on the oxygen level (Table 3 and Figure 3). Between 30 % and 75 % the bulk coefficient is stable, between 10.9 and 11.7, while at 21 % it rises to 15.9. The flagged columns (60 %, 80 % and 85 %) also stand out.</p>
+<div class="tbl "><div class="cap">Table 3: Coefficients fitted on each concentration separately (* = flagged readings).</div><table><thead><tr><th>O<sub>2</sub> %</th><th>Rows</th><th>A (fit 5)</th><th>B (fit 5)</th><th>RMSE</th><th>A (cond. 3)</th><th>B (cond. 3)</th><th>RMSE</th></tr></thead><tbody><tr><td>21</td><td>27</td><td>1.402</td><td>15.947</td><td>1.35</td><td>1.007</td><td>17.092</td><td>0.97</td></tr><tr><td>30</td><td>27</td><td>0.759</td><td>10.904</td><td>0.49</td><td>0.734</td><td>10.982</td><td>0.48</td></tr><tr><td>35</td><td>27</td><td>0.912</td><td>10.862</td><td>0.25</td><td>0.909</td><td>10.871</td><td>0.25</td></tr><tr><td>40</td><td>27</td><td>1.060</td><td>11.488</td><td>0.45</td><td>1.087</td><td>11.407</td><td>0.43</td></tr><tr><td>45</td><td>27</td><td>1.026</td><td>11.345</td><td>0.35</td><td>1.049</td><td>11.271</td><td>0.33</td></tr><tr><td>50</td><td>27</td><td>1.126</td><td>11.556</td><td>0.35</td><td>1.149</td><td>11.482</td><td>0.33</td></tr><tr><td>55</td><td>27</td><td>1.159</td><td>11.468</td><td>0.29</td><td>1.177</td><td>11.415</td><td>0.27</td></tr><tr><td>60 *</td><td>27</td><td>1.669</td><td>14.915</td><td>1.10</td><td>1.658</td><td>14.946</td><td>1.10</td></tr><tr><td>65</td><td>27</td><td>1.153</td><td>11.743</td><td>0.46</td><td>1.202</td><td>11.594</td><td>0.36</td></tr><tr><td>70</td><td>27</td><td>1.257</td><td>11.166</td><td>0.39</td><td>1.290</td><td>11.068</td><td>0.35</td></tr><tr><td>75</td><td>27</td><td>1.371</td><td>11.416</td><td>0.84</td><td>1.474</td><td>11.104</td><td>0.66</td></tr><tr><td>80 *</td><td>27</td><td>1.983</td><td>9.488</td><td>2.94</td><td>1.575</td><td>10.762</td><td>2.44</td></tr><tr><td>85 *</td><td>27</td><td>1.686</td><td>8.504</td><td>2.37</td><td>1.953</td><td>7.782</td><td>2.01</td></tr><tr><td>95</td><td>24</td><td>1.695</td><td>9.848</td><td>0.39</td><td>1.812</td><td>9.554</td><td>0.32</td></tr></tbody></table></div>
+<figure><img src="fig3_ab_levels.svg" style="width:100%"><figcaption>Figure 3: Coefficients A and B fitted on each concentration separately. Shaded bands mark the flagged 60 %, 80 % and 85 % readings.</figcaption></figure>
+<p class="">Figure 4 and Table 4 show where the error of condition 3 comes from. The 21 % readings are predicted too low and the 30–35 % readings too high. Together with the 80–85 % readings, these account for most of the squared error: 21 % contributes 27 %, 30–35 % contribute 28 % and 80–85 % contribute 33 % of the total. Fitting only the 40–75 % range reduces the RMSE to 1.12 % with A = 1.209 and B = 11.336 (Table 5).</p>
+<figure><img src="fig4_bias.svg" style="width:100%"><figcaption>Figure 4: Mean prediction error at each concentration for condition 3.</figcaption></figure>
+<div class="tbl narrow"><div class="cap">Table 4: Mean error and share of the squared error at each concentration (condition 3).</div><table><thead><tr><th>O<sub>2</sub> %</th><th>Mean error (% O<sub>2</sub>)</th><th>Share of squared error (%)</th></tr></thead><tbody><tr><td>21</td><td>-4.70</td><td>27</td></tr><tr><td>30</td><td>+3.57</td><td>18</td></tr><tr><td>35</td><td>+2.79</td><td>10</td></tr><tr><td>40</td><td>+0.49</td><td>1</td></tr><tr><td>45</td><td>+1.13</td><td>2</td></tr><tr><td>50</td><td>-0.12</td><td>0</td></tr><tr><td>55</td><td>-0.21</td><td>0</td></tr><tr><td>65</td><td>-0.84</td><td>1</td></tr><tr><td>70</td><td>-0.37</td><td>0</td></tr><tr><td>75</td><td>-1.88</td><td>5</td></tr><tr><td>80</td><td>-1.67</td><td>12</td></tr><tr><td>85</td><td>+1.41</td><td>21</td></tr><tr><td>95</td><td>-0.29</td><td>1</td></tr></tbody></table></div>
+<div class="tbl "><div class="cap">Table 5: Condition 3 fitted on subsets of the data.</div><table><thead><tr><th>Readings used</th><th>Rows</th><th>A</th><th>B</th><th>RMSE (% O<sub>2</sub>)</th></tr></thead><tbody><tr><td>All 348 readings</td><td>348</td><td>1.239</td><td>11.094</td><td>2.65</td></tr><tr><td>Without 80 % and 85 %</td><td>294</td><td>1.152</td><td>11.364</td><td>2.31</td></tr><tr><td>Without 21 %</td><td>321</td><td>1.241</td><td>10.998</td><td>2.35</td></tr><tr><td>Without 21 %, 80 % and 85 %</td><td>267</td><td>1.152</td><td>11.259</td><td>1.84</td></tr><tr><td>40–75 % only</td><td>189</td><td>1.209</td><td>11.336</td><td>1.12</td></tr></tbody></table></div>
+<p class="">Per-reading coefficients computed from condition 3 (Section 4.4) reproduce every known concentration exactly and lie between 0.93 and 1.54 for A and between 8.6 and 17.9 for B. With B fixed at 1, the per-reading A varies much more widely, which shows that a single free coefficient cannot absorb the variation at all pressures.</p>
+
+<h1 id="s6" class="newpage-soft"><span class="n">6</span>Discussion</h1>
+<p class="first">The results show that the physics-based model, with two correction coefficients, describes the sensor well over most of its range. The fitted coefficients are of order one for the Knudsen term and about eleven for the bulk term, and they generalize to pressures not used in the fit. The large gap between the uncorrected theory and the calibrated model confirms that the corrections are necessary, and the poorer results of conditions 1, 2 and 4 show that both mechanisms need their own coefficient.</p>
+<p class="">The concentration dependence of the coefficients is the main limitation. At 21 % the sensor behaves as if part of the driving force were missing: the measured current is lower than the logarithmic law predicts from the higher concentrations, so a single pair of coefficients predicts too low at 21 % and too high at 30–35 %. Possible causes are oxygen remaining behind the diffusion barrier when the pump does not reach the limiting-current plateau, a constant offset in the current measurement, or differences in the conditions under which each concentration was recorded. Further measurements would be needed to decide between them.</p>
+<p class="">The steps in the 80 % and 85 % series and the low 60 % series are most likely transcription or recording errors, and they account for a large share of the remaining error. Correcting them against the original notebook is the most direct way to improve the calibration. Two modelling choices should also be confirmed: the molecular weight is used as 32, following the notebook, whereas the SI value is 0.032 kg mol<sup>−1</sup>; changing it scales the Knudsen coefficient A by about 31.6 but leaves condition 3's predictions unchanged. An additional empirical correction of the predicted concentration was tested and reduced the fitted error, but increased the error on concentrations left out of the fit, so it was not adopted.</p>
+
+<h1 id="s7" class="newpage-soft"><span class="n">7</span>Conclusion</h1>
+<p class="first">This work developed and calibrated a physics-based inverse model that estimates oxygen concentration from the pressure and limiting current of a zirconia sensor. Introducing correction coefficients into the Bosanquet relation and optimizing them by Levenberg–Marquardt least squares reduced the prediction error from 34.6 % to 2.65 % O<sub>2</sub>, with A = 1.239 and B = 11.094, and the coefficients generalize to unseen pressures. Optimizing both coefficients together proved clearly better than fixing either one or using a common factor, and the linear fit on the effective diffusion coefficient gave nearly the same result. The analysis also identified where the model and the data fall short, namely the low-concentration behaviour and a few suspect measurement series, which gives a clear direction for improving the calibration.</p>
+
+<h1 id="s8" class="newpage-soft"><span class="n">8</span>Future Work</h1>
+<p class="first">The most immediate step is to re-check the 60 %, 80 % and 85 % series and to repeat the 21 % measurements, verifying the pumping voltage and the zero-current reading, since these readings dominate the remaining error. The calibration should then be validated on independent sensor units, such as PST-18 and PST-20, and on measurements at other temperatures, to test whether A and B are properties of the microhole design or of each individual sensor. Including the heater temperature of every reading in the model, and studying the effect of altitude and pressure history, would extend the model towards field conditions. Finally, the calibration and prediction steps could be embedded in the sensor electronics, so that the concentration is computed directly from the current and pressure in real time.</p>
+
+<h1 id="s9" class="newpage-soft"><span class="n">9</span>Appendix</h1>
+<p class="first">The calibration was implemented as an offline web application (Python, Flask and NumPy, with no external libraries or internet connection required), which can be run directly or from a Jupyter notebook. Its main features are:</p>
+<ul><li>loading any Excel or CSV measurement file and choosing which columns hold the voltage, resistance, pressure, concentration and optional temperature, with units and row filters;</li><li>fitting all calibration conditions, with a detail page for each that lists every reading, the per-concentration errors and the optimizer steps;</li><li>entering custom A and B values and evaluating them on the uploaded data;</li><li>computing per-reading coefficients and exporting the original file with the new columns added, as Excel or CSV;</li><li>interactive charts with any columns on the axes, and pages for comparing sensors and for analysing how A and B change with concentration.</li></ul>
+<p class="">The source code, the measurement workbook and the scripts that produced the tables and figures of this report are available for review and reproducibility in the project folder (<code>app.py</code>, <code>upload_model.py</code> and <code>report/</code>).</p>
+
+<h1 class="un" id="refs">References</h1>
+<ol class="refs">
+<li>H. Dietz. Gas-diffusion-controlled solid-electrolyte oxygen sensors. <i>Solid State Ionics</i>, vol. 6, no. 2, pp. 175–183, 1982.</li>
+<li>T. Usui, A. Asada, M. Nakazawa, and H. Osanai. Gas polarographic oxygen sensor using an oxygen/zirconia electrolyte. <i>Journal of the Electrochemical Society</i>, vol. 136, no. 2, pp. 534–542, 1989.</li>
+<li>W. G. Pollard and R. D. Present. On gaseous self-diffusion in long capillary tubes. <i>Physical Review</i>, vol. 73, no. 7, pp. 762–774, 1948. doi:<a>10.1103/PhysRev.73.762</a>.</li>
+<li>E. N. Fuller, P. D. Schettler, and J. C. Giddings. A new method for prediction of binary gas-phase diffusion coefficients. <i>Industrial &amp; Engineering Chemistry</i>, vol. 58, no. 5, pp. 18–27, 1966. doi:<a>10.1021/ie50677a007</a>.</li>
+<li>K. Levenberg. A method for the solution of certain non-linear problems in least squares. <i>Quarterly of Applied Mathematics</i>, vol. 2, no. 2, pp. 164–168, 1944. doi:<a>10.1090/qam/10666</a>.</li>
+<li>D. W. Marquardt. An algorithm for least-squares estimation of nonlinear parameters. <i>Journal of the Society for Industrial and Applied Mathematics</i>, vol. 11, no. 2, pp. 431–441, 1963. doi:<a>10.1137/0111030</a>.</li>
+</ol>
+</div></div>
+<div id="out"></div>
+<script>
+const TOC = [{"lvl": 1, "num": "1", "title": "Introduction", "id": "s1"}, {"lvl": 1, "num": "2", "title": "Related Work", "id": "s2"}, {"lvl": 1, "num": "3", "title": "Dataset", "id": "s3"}, {"lvl": 2, "num": "3.1", "title": "Overview", "id": "s3_1"}, {"lvl": 2, "num": "3.2", "title": "Data Collection", "id": "s3_2"}, {"lvl": 2, "num": "3.3", "title": "Format and Labels", "id": "s3_3"}, {"lvl": 2, "num": "3.4", "title": "Data Quality", "id": "s3_4"}, {"lvl": 2, "num": "3.5", "title": "Relevance to the Study", "id": "s3_5"}, {"lvl": 1, "num": "4", "title": "Methodology", "id": "s4"}, {"lvl": 2, "num": "4.1", "title": "Physical Model", "id": "s4_1"}, {"lvl": 2, "num": "4.2", "title": "Modified Bosanquet Relation", "id": "s4_2"}, {"lvl": 2, "num": "4.3", "title": "Optimization of A and B", "id": "s4_3"}, {"lvl": 2, "num": "4.4", "title": "Per-Reading Coefficients", "id": "s4_4"}, {"lvl": 2, "num": "4.5", "title": "Evaluation Metrics", "id": "s4_5"}, {"lvl": 1, "num": "5", "title": "Results", "id": "s5"}, {"lvl": 1, "num": "6", "title": "Discussion", "id": "s6"}, {"lvl": 1, "num": "7", "title": "Conclusion", "id": "s7"}, {"lvl": 1, "num": "8", "title": "Future Work", "id": "s8"}, {"lvl": 1, "num": "9", "title": "Appendix", "id": "s9"}];
+const out = document.getElementById("out");
+let pageNo = 0;
+function newPage(numbered) {
+  const pg = document.createElement("div"); pg.className = "page";
+  const ct = document.createElement("div"); ct.className = "content"; pg.appendChild(ct);
+  if (numbered) { const f = document.createElement("div"); f.className = "folio"; f.textContent = pageNo; pg.appendChild(f); }
+  out.appendChild(pg); return ct;
+}
+const over = ct => ct.scrollHeight > ct.clientHeight + 1;
+function splitP(el, ct) {               // move words of a paragraph that do not fit to the next page
+  const words = el.innerHTML.split(/(?<=\s)/); let lo = 0, hi = words.length;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; el.innerHTML = words.slice(0, mid).join(""); if (over(ct)) hi = mid - 1; else lo = mid; }
+  el.innerHTML = words.slice(0, lo).join("");
+  const rest = el.cloneNode(false); rest.innerHTML = words.slice(lo).join(""); rest.className = "cont"; return lo ? rest : null;
+}
+function layout() {
+const srcPages = [...document.querySelectorAll("#src > .page-src")];
+srcPages.forEach((sp, k) => {
+  if (k === 0) { newPage(false).appendChild(sp); return; }
+  pageNo++;
+  let ct = newPage(true);
+  const blocks = [...sp.children];
+  for (let i = 0; i < blocks.length; i++) {
+    let b = blocks[i];
+    ct.appendChild(b);
+    if (!over(ct)) continue;
+    ct.removeChild(b);
+    // a heading must not be the last thing on a page
+    const prev = ct.lastElementChild, carry = [];
+    if (prev && /^H[123]$/.test(prev.tagName)) { ct.removeChild(prev); carry.push(prev); }
+    if (b.tagName === "P" && !carry.length) {
+      ct.appendChild(b); const rest = splitP(b, ct);
+      if (rest === null) { ct.removeChild(b); pageNo++; ct = newPage(true); ct.appendChild(b); continue; }
+      pageNo++; ct = newPage(true); ct.appendChild(rest);
+      while (over(ct)) { const r2 = splitP(rest, ct); pageNo++; ct = newPage(true); if (r2) ct.appendChild(r2); else break; }
+      continue;
+    }
+    pageNo++; ct = newPage(true); carry.forEach(c => ct.appendChild(c)); ct.appendChild(b);
+  }
+});
+const pageOf = id => { const el = document.getElementById(id); const pg = el.closest(".page"); return pg.querySelector(".folio")?.textContent || ""; };
+document.getElementById("toc").innerHTML = TOC.map(t => `<div class="tocl l${t.lvl}"><span class="num">${t.num}</span><span>${t.title}</span><span class="dots"></span><span class="pg">${pageOf(t.id)}</span></div>`).join("");
+document.title = document.title;
+window.LAYOUT_DONE = true;
+}
+// wait for figures to load so their height is known before pages are filled
+window.addEventListener("load", () => document.fonts.ready.then(layout));
+</script></body></html>
